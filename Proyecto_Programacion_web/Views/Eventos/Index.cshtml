@@ -1,0 +1,6 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Evento>
+@{ ViewData["Title"] = "Eventos de la semana"; }
+<h1 class="h3 mb-3">Eventos de esta semana</h1>
+<table class="table table-striped"><thead><tr><th>Evento</th><th>Fecha</th><th>Ubicación</th><th>Descripción</th></tr></thead><tbody>
+@foreach (var evento in Model) { <tr><td>@evento.Nombre</td><td>@evento.Inicio.ToString("ddd dd/MM HH:mm")</td><td>@evento.Ubicacion</td><td>@evento.Descripcion</td></tr> }
+</tbody></table>

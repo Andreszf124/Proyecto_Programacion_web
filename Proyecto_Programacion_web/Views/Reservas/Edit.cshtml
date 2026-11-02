@@ -1,0 +1,25 @@
+@model Proyecto_Programacion_web.Models.ReservaViewModel
+@{
+    ViewData["Title"] = "Editar reserva";
+    var salas = (IEnumerable<Proyecto_Programacion_web.Domain.Entities.Sala>)ViewBag.Salas;
+    var entrenadores = (IEnumerable<Proyecto_Programacion_web.Domain.Entities.Entrenador>)ViewBag.Entrenadores;
+    var horas = (IEnumerable<string>)ViewBag.Horas;
+}
+<div class="form-page-header"><span class="eyebrow">Gestión de reservas</span><h1>Editar reserva</h1><p>La reserva conservará una duración exacta de una hora.</p></div>
+<form asp-action="Edit" method="post" class="reservation-form">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="form-grid">
+        <div><label asp-for="SalaId" class="form-label">Sala</label><select asp-for="SalaId" class="form-select">@foreach (var sala in salas) { <option value="@sala.Id">@sala.Nombre</option> }</select></div>
+        <div><label asp-for="Fecha" class="form-label">Día</label><input asp-for="Fecha" class="form-control" type="date" /></div>
+        <div><label asp-for="HoraInicio" class="form-label">Horario</label><select asp-for="HoraInicio" class="form-select">@foreach (var hora in horas) { <option value="@hora">@hora — @(DateTime.Parse(hora).AddHours(1).ToString("HH:mm"))</option> }</select></div>
+        @if (User.IsInRole("Dueno"))
+        {
+            <div><label asp-for="EntrenadorId" class="form-label">Reasignar entrenador</label><select asp-for="EntrenadorId" class="form-select">@foreach (var entrenador in entrenadores) { <option value="@entrenador.Id">@entrenador.Usuario.NombreCompleto</option> }</select></div>
+        }
+    </div>
+    <div class="reservation-note">Solo el entrenador que creó la reserva o el dueño puede modificarla.</div>
+    <button class="btn btn-primary" type="submit">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

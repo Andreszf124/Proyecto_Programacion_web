@@ -1,0 +1,113 @@
+@model Proyecto_Programacion_web.Models.PrivateClassViewModel
+@using Proyecto_Programacion_web.Domain.Entities
+@{
+    ViewData["Title"] = "Editar clase privada";
+    var estudiantes = (IEnumerable<Estudiante>)ViewBag.Estudiantes;
+    var entrenadores = (IEnumerable<Entrenador>)ViewBag.Entrenadores;
+    var salas = (IEnumerable<Sala>)ViewBag.Salas;
+    var horas = (IEnumerable<string>)ViewBag.Horas;
+}
+
+<div class="private-class-header">
+    <div>
+        <span class="eyebrow">Programación personalizada</span>
+        <h1>Editar clase privada</h1>
+        <p>Modifica los datos de la clase y conserva una duración de una hora.</p>
+    </div>
+    <a asp-controller="Reservas" asp-action="Index" asp-route-dia="@Model.Fecha.ToString("yyyy-MM-dd")" class="btn btn-outline-secondary">Volver al calendario</a>
+</div>
+
+<form asp-action="Edit" method="post" class="private-class-form">
+    <input asp-for="Id" type="hidden" />
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger m-3 mb-0" role="alert"></div>
+    }
+    <div class="private-class-section">
+        <h2>Datos de la clase</h2>
+        <div class="private-class-grid">
+            <div>
+                <label asp-for="EstudianteId" class="form-label">Estudiante</label>
+                <select asp-for="EstudianteId" class="form-select">
+                    @foreach (var estudiante in estudiantes) { <option value="@estudiante.Id">@estudiante.Usuario.NombreCompleto</option> }
+                </select>
+            </div>
+            <div>
+                <label asp-for="SalaId" class="form-label">Sala</label>
+                <select asp-for="SalaId" class="form-select" id="SalaId">
+                    <option value="">Sin sala</option>
+                    @foreach (var sala in salas) { <option value="@sala.Id">@sala.Nombre</option> }
+                </select>
+            </div>
+            @if (User.IsInRole("Dueno"))
+            {
+                <div>
+                    <label asp-for="EntrenadorId" class="form-label">Entrenador asignado</label>
+                    <select asp-for="EntrenadorId" class="form-select">
+                        @foreach (var entrenador in entrenadores) { <option value="@entrenador.Id">@entrenador.Usuario.NombreCompleto</option> }
+                    </select>
+                </div>
+            }
+            else
+            {
+                <div class="trainer-assignment">
+                    <label class="form-label">Entrenador</label>
+                    <div class="assigned-trainer"><span>✓</span> @User.Identity?.Name</div>
+                    <small>Solo puedes editar tus propias clases.</small>
+                </div>
+            }
+            <div>
+                <label asp-for="Fecha" class="form-label">Día</label>
+                <input asp-for="Fecha" class="form-control" type="date" id="Fecha" />
+            </div>
+            <div>
+                <label asp-for="HoraInicio" class="form-label">Horario</label>
+                <select asp-for="HoraInicio" class="form-select" id="horaInicio" data-selected="@Model.HoraInicio">
+                    @foreach (var hora in horas) { <option value="@hora">@hora — @(DateTime.Parse(hora).AddHours(1).ToString("HH:mm"))</option> }
+                </select>
+                <small id="horarioMensaje" class="form-text text-muted">Las horas ocupadas no se muestran.</small>
+            </div>
+        </div>
+    </div>
+    <div class="private-class-section">
+        <label asp-for="Nota" class="form-label">Nota</label>
+        <textarea asp-for="Nota" class="form-control" rows="4" placeholder="Añade una nota para esta clase (opcional)"></textarea>
+    </div>
+    <div class="private-class-footer">
+        <span>La clase tendrá una duración fija de una hora.</span>
+        <div><a asp-controller="Reservas" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> <button class="btn btn-primary" type="submit">Guardar cambios</button></div>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const sala = document.getElementById('SalaId');
+            const fecha = document.getElementById('Fecha');
+            const horario = document.getElementById('horaInicio');
+            const mensaje = document.getElementById('horarioMensaje');
+            const claseId = '@Model.Id';
+            const horaInicial = horario.dataset.selected;
+            const endpoint = '@Url.Action("AvailableHours", "ClasesPrivadas")';
+
+            async function cargarHorarios() {
+                horario.disabled = true;
+                if (!sala.value || !fecha.value) {
+                    mensaje.textContent = 'Seleccione una sala y un día.';
+                    horario.disabled = false;
+                    return;
+                }
+                const respuesta = await fetch(`${endpoint}?salaId=${encodeURIComponent(sala.value)}&fecha=${encodeURIComponent(fecha.value)}&claseId=${claseId}`);
+                const disponibles = await respuesta.json();
+                horario.innerHTML = '';
+                disponibles.forEach(item => horario.append(new Option(item.text, item.value)));
+                if (disponibles.some(item => item.value === horaInicial)) horario.value = horaInicial;
+                mensaje.textContent = disponibles.length ? 'Las horas ocupadas no se muestran.' : 'No hay horarios disponibles para esta sala y día.';
+                horario.disabled = false;
+            }
+            sala.addEventListener('change', cargarHorarios);
+            fecha.addEventListener('change', cargarHorarios);
+            cargarHorarios();
+        })();
+    </script>
+}

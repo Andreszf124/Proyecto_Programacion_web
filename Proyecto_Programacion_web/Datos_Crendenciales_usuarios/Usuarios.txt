@@ -1,0 +1,6 @@
+
+Estudiante	estudiante@gym.local	Gym123!
+Entrenador	entrenador@gym.local	Gym123!
+Entrenador	entrenador2@gym.local	Gym123!
+Recepcionista	recepcion@gym.local	Gym123!
+Dueño	        dueno@gym.local	Gym123!

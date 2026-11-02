@@ -25,6 +25,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<GymDbContext>();
     db.Database.Migrate();
+    await DbInitializer.InitializeAsync(db);
 }
 
 // Configure the HTTP request pipeline.

@@ -22,30 +22,47 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item"><a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Inicio</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Actividades" asp-action="Index">Actividades</a></li>
-                            @if (User.IsInRole("Estudiante") || User.IsInRole("Entrenador") || User.IsInRole("Dueno"))
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Perfiles" asp-action="Index">Mi perfil</a></li>
+                            @if (User.IsInRole("Estudiante"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Actividades" asp-action="Index">Actividades</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Eventos" asp-action="Index">Eventos</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Maquinas" asp-action="Index">Máquinas</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Rutinas" asp-action="Index">Rutinas</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Planes" asp-action="Index">Mis planes</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Planes" asp-action="RequestPlan">Solicitar plan</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Entrenamientos" asp-action="MyRequests">Entrenamiento privado</a></li>
+                            }
+                            @if (User.IsInRole("Entrenador"))
                             {
                                 <li class="nav-item"><a class="nav-link text-dark" asp-controller="Rutinas" asp-action="Index">Rutinas</a></li>
-                            }
-                            @if (User.IsInRole("Entrenador") || User.IsInRole("Recepcionista") || User.IsInRole("Dueno"))
-                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Planes" asp-action="Requests">Solicitudes</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="ClasesPrivadas" asp-action="Index">Clases privadas</a></li>
                                 <li class="nav-item"><a class="nav-link text-dark" asp-controller="Salas" asp-action="Index">Salas</a></li>
                                 <li class="nav-item"><a class="nav-link text-dark" asp-controller="Reservas" asp-action="Index">Reservas</a></li>
                             }
-                            @if (User.IsInRole("Recepcionista") || User.IsInRole("Dueno") || User.IsInRole("Estudiante"))
+                            @if (User.IsInRole("Recepcionista"))
                             {
-                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Membresias" asp-action="Index">Membresías</a></li>
-                            }
-                            @if (User.IsInRole("Recepcionista") || User.IsInRole("Dueno"))
-                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Maquinas" asp-action="Index">Máquinas</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="ClasesPrivadas" asp-action="Index">Clases privadas</a></li>
                                 <li class="nav-item"><a class="nav-link text-dark" asp-controller="Estudiantes" asp-action="Index">Estudiantes</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Entrenadores" asp-action="Index">Entrenadores</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Salas" asp-action="Index">Salas</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Reservas" asp-action="Index">Uso de salas</a></li>
                                 <li class="nav-item"><a class="nav-link text-dark" asp-controller="Pagos" asp-action="Index">Pagos</a></li>
                             }
                             @if (User.IsInRole("Dueno"))
                             {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Actividades" asp-action="Index">Actividades</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Eventos" asp-action="Index">Eventos</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Maquinas" asp-action="Index">Máquinas</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Estudiantes" asp-action="Index">Estudiantes</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Entrenadores" asp-action="Index">Entrenadores</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="ClasesPrivadas" asp-action="Index">Clases privadas</a></li>
                                 <li class="nav-item"><a class="nav-link text-dark" asp-controller="Admin" asp-action="Index">Administración</a></li>
                             }
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Salir (@User.Identity.Name)</a></li>
+                            <li class="nav-item d-flex align-items-center ms-2"><span class="role-label">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span></li>
+                            <li class="nav-item ms-2"><form asp-controller="Account" asp-action="Logout" method="post"><button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button></form></li>
                         }
                         else
                         {

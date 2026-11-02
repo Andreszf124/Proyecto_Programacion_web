@@ -56,6 +56,47 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.ToTable("Actividades");
                 });
 
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.ClasePrivada", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EntrenadorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstudianteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Fin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Inicio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("SalaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EntrenadorId");
+
+                    b.HasIndex("EstudianteId");
+
+                    b.HasIndex("SalaId");
+
+                    b.ToTable("ClasesPrivadas");
+                });
+
             modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Ejercicio", b =>
                 {
                     b.Property<int>("Id")
@@ -127,6 +168,75 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.ToTable("Estudiantes");
                 });
 
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Evento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime>("Fin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Inicio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Ubicacion")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Inicio");
+
+                    b.ToTable("Eventos");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Maquina", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre");
+
+                    b.ToTable("Maquinas");
+                });
+
             modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Membresia", b =>
                 {
                     b.Property<int>("Id")
@@ -184,6 +294,72 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.HasIndex("MembresiaId");
 
                     b.ToTable("Pagos");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Perfil", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Informacion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Objetivo")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId")
+                        .IsUnique();
+
+                    b.ToTable("Perfiles");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.PlanActividadFisica", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Detalle")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("FechaEnvio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<int>("SolicitudPlanId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SolicitudPlanId")
+                        .IsUnique();
+
+                    b.ToTable("PlanesActividadFisica");
                 });
 
             modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.PlanMembresia", b =>
@@ -320,6 +496,78 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.ToTable("Salas");
                 });
 
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.SolicitudEntrenamientoPrivado", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("EntrenadorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstudianteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaPreferida")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaSolicitud")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SolicitadoPor")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EntrenadorId");
+
+                    b.HasIndex("EstudianteId");
+
+                    b.ToTable("SolicitudesEntrenamientoPrivado");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.SolicitudPlan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ComentarioEstudiante")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("EntrenadorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstudianteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaSolicitud")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EntrenadorId");
+
+                    b.HasIndex("EstudianteId");
+
+                    b.ToTable("SolicitudesPlan");
+                });
+
             modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -371,6 +619,32 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Entrenador");
+
+                    b.Navigation("Sala");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.ClasePrivada", b =>
+                {
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Entrenador", "Entrenador")
+                        .WithMany()
+                        .HasForeignKey("EntrenadorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Estudiante", "Estudiante")
+                        .WithMany()
+                        .HasForeignKey("EstudianteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Sala", "Sala")
+                        .WithMany()
+                        .HasForeignKey("SalaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Entrenador");
+
+                    b.Navigation("Estudiante");
 
                     b.Navigation("Sala");
                 });
@@ -438,6 +712,28 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.Navigation("Membresia");
                 });
 
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Perfil", b =>
+                {
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Usuario", "Usuario")
+                        .WithOne()
+                        .HasForeignKey("Proyecto_Programacion_web.Domain.Entities.Perfil", "UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.PlanActividadFisica", b =>
+                {
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.SolicitudPlan", "SolicitudPlan")
+                        .WithOne("Plan")
+                        .HasForeignKey("Proyecto_Programacion_web.Domain.Entities.PlanActividadFisica", "SolicitudPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SolicitudPlan");
+                });
+
             modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Recepcionista", b =>
                 {
                     b.HasOne("Proyecto_Programacion_web.Domain.Entities.Usuario", "Usuario")
@@ -487,6 +783,44 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.Navigation("Estudiante");
                 });
 
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.SolicitudEntrenamientoPrivado", b =>
+                {
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Entrenador", "Entrenador")
+                        .WithMany()
+                        .HasForeignKey("EntrenadorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Estudiante", "Estudiante")
+                        .WithMany()
+                        .HasForeignKey("EstudianteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Entrenador");
+
+                    b.Navigation("Estudiante");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.SolicitudPlan", b =>
+                {
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Entrenador", "Entrenador")
+                        .WithMany()
+                        .HasForeignKey("EntrenadorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Proyecto_Programacion_web.Domain.Entities.Estudiante", "Estudiante")
+                        .WithMany()
+                        .HasForeignKey("EstudianteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Entrenador");
+
+                    b.Navigation("Estudiante");
+                });
+
             modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.Entrenador", b =>
                 {
                     b.Navigation("Reservas");
@@ -521,6 +855,11 @@ namespace Proyecto_Programacion_web.Infrastructure.Migrations
                     b.Navigation("Actividades");
 
                     b.Navigation("Reservas");
+                });
+
+            modelBuilder.Entity("Proyecto_Programacion_web.Domain.Entities.SolicitudPlan", b =>
+                {
+                    b.Navigation("Plan");
                 });
 #pragma warning restore 612, 618
         }

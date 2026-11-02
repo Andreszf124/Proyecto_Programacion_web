@@ -1,8 +1,65 @@
-@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.ReservaSala>
-@{ ViewData["Title"] = "Reservas"; }
-<h1 class="h3 mb-3">Reservas de salas</h1>
+@model Proyecto_Programacion_web.Models.ReservaCalendarioViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Calendario de salas";
+    var cultura = new CultureInfo("es-ES");
+    var anterior = Model.Semana.AddDays(-7).ToString("yyyy-MM-dd");
+    var siguiente = Model.Semana.AddDays(7).ToString("yyyy-MM-dd");
+}
+
+<div class="reservation-header">
+    <div><span class="eyebrow">Gestión de espacios</span><h1>Calendario de salas</h1><p>Selecciona un día para consultar o reservar una sala.</p></div>
+    <a asp-action="Create" asp-route-dia="@Model.DiaSeleccionado.ToString("yyyy-MM-dd")" class="btn btn-primary">+ Reservar sala</a>
+</div>
 @if (TempData["Mensaje"] is string mensaje) { <div class="alert alert-success">@mensaje</div> }
-<p><a asp-action="Create" class="btn btn-primary">Nueva reserva</a></p>
-<table class="table table-striped"><thead><tr><th>Sala</th><th>Entrenador</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead><tbody>
-@foreach (var reserva in Model) { <tr><td>@reserva.Sala?.Nombre</td><td>@reserva.Entrenador?.Usuario?.NombreCompleto</td><td>@reserva.Inicio.ToString("dd/MM/yyyy HH:mm")</td><td>@reserva.Fin.ToString("HH:mm")</td><td>@reserva.Estado</td></tr> }
-</tbody></table>
+
+<div class="calendar-toolbar">
+    <a asp-action="Index" asp-route-semana="@anterior" class="btn btn-outline-secondary">← Semana anterior</a>
+    <strong>Semana del @Model.Semana.ToString("dd 'de' MMMM 'de' yyyy", cultura)</strong>
+    <a asp-action="Index" asp-route-semana="@siguiente" class="btn btn-outline-secondary">Semana siguiente →</a>
+</div>
+
+<div class="week-selector">
+@foreach (var dia in Model.Dias)
+{
+    var activo = dia.Date == Model.DiaSeleccionado.Date ? "selected" : "";
+    <a class="day-card @activo" asp-action="Index" asp-route-semana="@Model.Semana.ToString("yyyy-MM-dd")" asp-route-dia="@dia.ToString("yyyy-MM-dd")">
+        <span>@dia.ToString("dddd", cultura)</span><strong>@dia.ToString("dd/MM")</strong>
+    </a>
+}
+</div>
+
+<div class="calendar-card">
+    <div class="calendar-card-header"><div><span class="eyebrow">Agenda del día</span><h2>@Model.DiaSeleccionado.ToString("dddd dd 'de' MMMM", cultura)</h2></div><span class="schedule-range">07:00 — 22:00</span></div>
+    <div class="schedule-grid">
+        @for (var hour = 7; hour < 22; hour++)
+        {
+            var start = Model.DiaSeleccionado.Date.AddHours(hour);
+            var end = start.AddHours(1);
+            var items = Model.Eventos.Where(x => x.Inicio == start && x.Fin == end).ToList();
+            <div class="schedule-row">
+                <div class="schedule-time">@start.ToString("HH:mm")<small>@end.ToString("HH:mm")</small></div>
+                <div class="schedule-slots">
+                @if (items.Count == 0)
+                {
+                    <span class="available-slot">Disponible</span>
+                }
+                @foreach (var item in items)
+                {
+                    <div class="booking-slot @(item.Tipo == "Reserva" ? "booking" : "class-booking")">
+                        <div><strong>@item.Sala</strong><small>@item.Tipo · @item.Entrenador</small></div>
+                        @if (item.PuedeEditar && item.EsReserva)
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-light">Editar</a>
+                        }
+                        else if (item.PuedeEditar && item.Tipo == "Clase privada")
+                        {
+                            <a asp-controller="ClasesPrivadas" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-light">Editar clase</a>
+                        }
+                    </div>
+                }
+                </div>
+            </div>
+        }
+    </div>
+</div>

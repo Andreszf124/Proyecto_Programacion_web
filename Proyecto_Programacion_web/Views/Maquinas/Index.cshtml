@@ -1,0 +1,6 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Maquina>
+@{ ViewData["Title"] = "Máquinas"; }
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Máquinas del gimnasio</h1>@if (User.IsInRole("Dueno")) { <a asp-action="Create" class="btn btn-primary">Agregar máquina</a> }</div>
+<table class="table table-striped"><thead><tr><th>Máquina</th><th>Tipo</th><th>Cantidad</th><th>Estado</th></tr></thead><tbody>
+@foreach (var maquina in Model) { <tr><td>@maquina.Nombre</td><td>@maquina.Tipo</td><td>@maquina.Cantidad</td><td>@maquina.Estado</td></tr> }
+</tbody></table>

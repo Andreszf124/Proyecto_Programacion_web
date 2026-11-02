@@ -1,0 +1,82 @@
+@model Proyecto_Programacion_web.Models.SolicitudesViewModel
+@using Proyecto_Programacion_web.Domain.Entities
+@{
+    ViewData["Title"] = "Solicitudes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Solicitudes</h1>
+    <a asp-controller="ClasesPrivadas" asp-action="Index" class="btn btn-outline-primary">Ver clases privadas</a>
+</div>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success">@mensaje</div>
+}
+
+<div class="card mb-4">
+    <div class="card-header"><strong>Planes de actividad física</strong></div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead><tr><th>Estudiante</th><th>Entrenador</th><th>Comentario</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody>
+            @foreach (var solicitud in Model.SolicitudesPlan)
+            {
+                <tr>
+                    <td>@solicitud.Estudiante.Usuario.NombreCompleto</td>
+                    <td>@solicitud.Entrenador.Usuario.NombreCompleto</td>
+                    <td>@solicitud.ComentarioEstudiante</td>
+                    <td>@solicitud.Estado</td>
+                    <td>
+                        @if (User.IsInRole("Entrenador") && solicitud.Estado == EstadoSolicitud.Pendiente)
+                        {
+                            <form asp-controller="Planes" asp-action="Respond" method="post">
+                                <input type="hidden" name="SolicitudId" value="@solicitud.Id" />
+                                <input type="hidden" name="Nombre" value="Plan personalizado" />
+                                <input type="hidden" name="Detalle" value="Plan pendiente de completar por el entrenador" />
+                                <input type="hidden" name="Aceptar" value="true" />
+                                <button class="btn btn-sm btn-success" type="submit">Aceptar y enviar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><strong>Entrenamientos privados</strong></div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead><tr><th>Estudiante</th><th>Entrenador</th><th>Fecha preferida</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody>
+            @foreach (var solicitud in Model.SolicitudesEntrenamiento)
+            {
+                <tr>
+                    <td>@solicitud.Estudiante.Usuario.NombreCompleto</td>
+                    <td>@solicitud.Entrenador.Usuario.NombreCompleto</td>
+                    <td>@solicitud.FechaPreferida.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@solicitud.Estado</td>
+                    <td>
+                        @if (User.IsInRole("Entrenador") && solicitud.Estado == EstadoSolicitud.Pendiente)
+                        {
+                            <form asp-controller="Entrenamientos" asp-action="Respond" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@solicitud.Id" />
+                                <input type="hidden" name="aceptar" value="true" />
+                                <button class="btn btn-sm btn-success">Aceptar</button>
+                            </form>
+                            <form asp-controller="Entrenamientos" asp-action="Respond" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@solicitud.Id" />
+                                <input type="hidden" name="aceptar" value="false" />
+                                <button class="btn btn-sm btn-danger">Rechazar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

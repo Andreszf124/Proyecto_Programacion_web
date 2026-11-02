@@ -1,0 +1,12 @@
+@model Proyecto_Programacion_web.Models.PrivateTrainingViewModel
+@using Proyecto_Programacion_web.Domain.Entities
+@{ ViewData["Title"] = "Entrenamiento privado"; }
+<h1 class="h3 mb-3">Solicitar entrenamiento privado</h1>
+<form asp-action="RequestPrivate" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="EntrenadorId" class="form-label"></label><select asp-for="EntrenadorId" class="form-select"><option value="">Seleccione entrenador</option>@foreach (var entrenador in (IEnumerable<Entrenador>)ViewBag.Entrenadores) { <option value="@entrenador.Id">@entrenador.Usuario.NombreCompleto</option> }</select></div>
+    <div class="mb-3"><label asp-for="FechaPreferida" class="form-label"></label><input asp-for="FechaPreferida" type="datetime-local" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Comentario" class="form-label"></label><textarea asp-for="Comentario" class="form-control"></textarea></div>
+    <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

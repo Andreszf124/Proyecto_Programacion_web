@@ -91,6 +91,8 @@ public class AccountController(GymDbContext db) : Controller
     }
 
     [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
         await HttpContext.SignOutAsync("GymCookie");
