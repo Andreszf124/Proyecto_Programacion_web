@@ -1,0 +1,6 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Rutina>
+@{ ViewData["Title"] = "Rutinas"; }
+<h1 class="h3 mb-3">Rutinas de entrenamiento</h1>
+<table class="table table-striped"><thead><tr><th>Nombre</th><th>Fecha de asignación</th><th>Ejercicios</th></tr></thead><tbody>
+@foreach (var rutina in Model) { <tr><td>@rutina.Nombre</td><td>@rutina.FechaAsignacion.ToShortDateString()</td><td>@rutina.Ejercicios.Count</td></tr> }
+</tbody></table>

@@ -1,0 +1,13 @@
+@model Proyecto_Programacion_web.Models.ReservaViewModel
+@{ ViewData["Title"] = "Nueva reserva"; }
+<h1 class="h3 mb-3">Nueva reserva de sala</h1>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="SalaId" class="form-label">Id de sala</label><input asp-for="SalaId" class="form-control" /><span asp-validation-for="SalaId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="EntrenadorId" class="form-label">Id de entrenador</label><input asp-for="EntrenadorId" class="form-control" /><span asp-validation-for="EntrenadorId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Inicio" class="form-label"></label><input asp-for="Inicio" class="form-control" type="datetime-local" /></div>
+    <div class="mb-3"><label asp-for="Fin" class="form-label"></label><input asp-for="Fin" class="form-control" type="datetime-local" /></div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

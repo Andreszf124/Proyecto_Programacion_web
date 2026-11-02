@@ -1,0 +1,8 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.ReservaSala>
+@{ ViewData["Title"] = "Reservas"; }
+<h1 class="h3 mb-3">Reservas de salas</h1>
+@if (TempData["Mensaje"] is string mensaje) { <div class="alert alert-success">@mensaje</div> }
+<p><a asp-action="Create" class="btn btn-primary">Nueva reserva</a></p>
+<table class="table table-striped"><thead><tr><th>Sala</th><th>Entrenador</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead><tbody>
+@foreach (var reserva in Model) { <tr><td>@reserva.Sala?.Nombre</td><td>@reserva.Entrenador?.Usuario?.NombreCompleto</td><td>@reserva.Inicio.ToString("dd/MM/yyyy HH:mm")</td><td>@reserva.Fin.ToString("HH:mm")</td><td>@reserva.Estado</td></tr> }
+</tbody></table>

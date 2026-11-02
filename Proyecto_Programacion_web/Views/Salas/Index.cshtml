@@ -1,0 +1,6 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Sala>
+@{ ViewData["Title"] = "Salas"; }
+<h1 class="h3 mb-3">Salas de entrenamiento</h1>
+<table class="table table-striped"><thead><tr><th>Nombre</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody>
+@foreach (var sala in Model) { <tr><td>@sala.Nombre</td><td>@sala.Capacidad</td><td>@(sala.Disponible ? "Disponible" : "No disponible")</td></tr> }
+</tbody></table>

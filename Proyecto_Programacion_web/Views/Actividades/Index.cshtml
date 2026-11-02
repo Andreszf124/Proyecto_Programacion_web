@@ -1,0 +1,6 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Actividad>
+@{ ViewData["Title"] = "Actividades"; }
+<h1 class="h3 mb-3">Actividades y horarios</h1>
+<table class="table table-striped"><thead><tr><th>Actividad</th><th>Sala</th><th>Inicio</th><th>Fin</th></tr></thead><tbody>
+@foreach (var actividad in Model) { <tr><td>@actividad.Nombre</td><td>@actividad.Sala?.Nombre</td><td>@actividad.Inicio.ToString("dd/MM/yyyy HH:mm")</td><td>@actividad.Fin.ToString("HH:mm")</td></tr> }
+</tbody></table>

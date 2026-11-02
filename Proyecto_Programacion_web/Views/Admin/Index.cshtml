@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Administración"; }
+<h1 class="h3 mb-3">Administración del gimnasio</h1>
+<p>Seleccione un módulo para consultar la información.</p>
+<div class="list-group">
+    <a class="list-group-item list-group-item-action" asp-controller="Estudiantes" asp-action="Index">Estudiantes</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Entrenadores" asp-action="Index">Entrenadores</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Salas" asp-action="Index">Salas</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Actividades" asp-action="Index">Actividades</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Membresias" asp-action="Index">Membresías</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Pagos" asp-action="Index">Pagos</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Reservas" asp-action="Index">Reservas de salas</a>
+</div>

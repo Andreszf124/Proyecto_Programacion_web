@@ -1,21 +1,33 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Proyecto_Programacion_web.Models;
+using Proyecto_Programacion_web.Application.Interfaces;
 using System.Diagnostics;
 
 namespace Proyecto_Programacion_web.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IGymDashboardService _dashboardService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, IGymDashboardService dashboardService)
         {
             _logger = logger;
+            _dashboardService = dashboardService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var dashboard = await _dashboardService.GetDashboardAsync();
+            return View(new DashboardViewModel
+            {
+                Estudiantes = dashboard.Estudiantes,
+                Entrenadores = dashboard.Entrenadores,
+                Salas = dashboard.Salas,
+                ActividadesHoy = dashboard.ActividadesHoy
+            });
         }
 
         public IActionResult Privacy()

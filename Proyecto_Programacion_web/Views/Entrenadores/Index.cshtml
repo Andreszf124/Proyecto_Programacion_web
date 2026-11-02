@@ -1,0 +1,6 @@
+@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Entrenador>
+@{ ViewData["Title"] = "Entrenadores"; }
+<h1 class="h3 mb-3">Entrenadores</h1>
+<table class="table table-striped"><thead><tr><th>Id</th><th>Nombre</th><th>Correo</th></tr></thead><tbody>
+@foreach (var entrenador in Model) { <tr><td>@entrenador.Id</td><td>@entrenador.Usuario?.NombreCompleto</td><td>@entrenador.Usuario?.Correo</td></tr> }
+</tbody></table>

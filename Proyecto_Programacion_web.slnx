@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="Proyecto_Programacion_web.Application/Proyecto_Programacion_web.Application.csproj" />
+  <Project Path="Proyecto_Programacion_web.domain/Proyecto_Programacion_web.domain.csproj" />
+  <Project Path="Proyecto_Programacion_web.Infrastructure/Proyecto_Programacion_web.Infrastructure.csproj" />
   <Project Path="Proyecto_Programacion_web/Proyecto_Programacion_web.csproj" />
 </Solution>

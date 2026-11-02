@@ -19,4 +19,13 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: #f8f9fa;
+}
+
+.card {
+  border: 1px solid #dee2e6;
+}
+
+main {
+  min-height: 70vh;
 }
