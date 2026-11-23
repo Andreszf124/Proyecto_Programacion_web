@@ -1,6 +1,0 @@
-@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Membresia>
-@{ ViewData["Title"] = "Membresías"; }
-<h1 class="h3 mb-3">Membresías</h1>
-<table class="table table-striped"><thead><tr><th>Plan</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead><tbody>
-@foreach (var membresia in Model) { <tr><td>@membresia.PlanMembresia?.Nombre</td><td>@membresia.FechaInicio.ToShortDateString()</td><td>@membresia.FechaFin.ToShortDateString()</td><td>@(membresia.Activa ? "Activa" : "Vencida")</td></tr> }
-</tbody></table>

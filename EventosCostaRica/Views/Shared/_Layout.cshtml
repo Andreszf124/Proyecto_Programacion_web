@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Eventos Costa Rica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Estilos", required: false)
+</head>
+<body>
+    @functions {
+        string Activo(string controlador, string? accion = null)
+        {
+            var controladorActual = ViewContext.RouteData.Values["controller"]?.ToString();
+            var accionActual = ViewContext.RouteData.Values["action"]?.ToString();
+            var coincide = controladorActual == controlador && (accion == null || accionActual == accion);
+            return coincide ? "active" : string.Empty;
+        }
+    }
+
+    @Html.AntiForgeryToken()
+
+    <header>
+        <nav class="navbar navbar-expand-lg app-navbar" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark"><i class="bi bi-ticket-perforated-fill"></i></span>
+                    <span>Eventos Costa Rica</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @Activo("Home")" asp-controller="Home" asp-action="Index">Próximos eventos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Activo("Boleto", "MisBoletos")" asp-controller="Boleto" asp-action="MisBoletos">Mis boletos</a>
+                        </li>
+                        @if (User.IsInRole(Rol.Administrador))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @Activo("Evento", "Index")" asp-controller="Evento" asp-action="Index">Administrar eventos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @Activo("Usuario")" asp-controller="Usuario" asp-action="Index">Usuarios</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @Activo("Reporte")" href="#" id="menuReportes" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Reportes
+                                </a>
+                                <ul class="dropdown-menu" data-bs-theme="light" aria-labelledby="menuReportes">
+                                    <li><a class="dropdown-item" asp-controller="Reporte" asp-action="Ventas"><i class="bi bi-bar-chart"></i> Ventas por evento</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Reporte" asp-action="ExportarCsv"><i class="bi bi-filetype-csv"></i> Descargar ventas (CSV)</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle usuario-nombre" href="#" id="menuUsuario" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> @User.Identity?.Name
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" data-bs-theme="light" aria-labelledby="menuUsuario">
+                                <li><span class="dropdown-item-text usuario-rol">Rol: @(User.IsInRole(Rol.Administrador) ? Rol.Administrador : Rol.Cliente)</span></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-controller="Cuenta" asp-action="Logout" method="post">
+                                        <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container app-main">
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <span>&copy; @DateTime.Now.Year Eventos Costa Rica</span>
+            <span>Boletería para eventos de hasta 100 personas</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.5/dist/sweetalert2.all.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

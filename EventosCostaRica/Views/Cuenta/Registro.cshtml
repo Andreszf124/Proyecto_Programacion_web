@@ -1,0 +1,54 @@
+@model RegistroDto
+@{
+    ViewData["Title"] = "Crear cuenta";
+    Layout = "_LayoutCuenta";
+}
+
+<section class="boleto-cuenta">
+    <div class="boleto-cuenta-talon">
+        <span class="brand-mark"><i class="bi bi-ticket-perforated-fill"></i></span>
+        <h1>Eventos Costa Rica</h1>
+        <p>Con su cuenta puede comprar boletos, escoger asientos y consultar sus compras cuando quiera.</p>
+    </div>
+
+    <div class="boleto-cuenta-cuerpo">
+        <h2>Crear cuenta</h2>
+
+        <form asp-action="Registro" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">Nombre completo</label>
+                <input asp-for="Nombre" class="form-control" autocomplete="name" autofocus />
+                <span asp-validation-for="Nombre" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label">Correo</label>
+                <input asp-for="Correo" class="form-control" autocomplete="email" placeholder="nombre@correo.com" />
+                <span asp-validation-for="Correo" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Contrasena" class="form-label">Contraseña</label>
+                <input asp-for="Contrasena" class="form-control" autocomplete="new-password" aria-describedby="ayudaContrasena" />
+                <div id="ayudaContrasena" class="form-text">Mínimo 8 caracteres, con letras y números.</div>
+                <span asp-validation-for="Contrasena" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ConfirmarContrasena" class="form-label">Confirmar contraseña</label>
+                <input asp-for="ConfirmarContrasena" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmarContrasena" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-principal w-100">Crear cuenta</button>
+        </form>
+
+        <p class="cuenta-alterna">¿Ya tiene cuenta? <a asp-action="Login">Iniciar sesión</a></p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

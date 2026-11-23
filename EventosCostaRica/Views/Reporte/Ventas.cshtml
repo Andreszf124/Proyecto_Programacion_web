@@ -1,0 +1,62 @@
+@model List<ReporteVentaDto>
+@{
+    ViewData["Title"] = "Ventas por evento";
+    var totalVendidos = Model.Sum(v => v.BoletosVendidos);
+    var totalIngresos = Model.Sum(v => v.Ingresos);
+}
+
+<section class="encabezado-pagina">
+    <div>
+        <h1>Ventas por evento</h1>
+        <p>Boletos vendidos e ingresos estimados de cada evento registrado.</p>
+    </div>
+    <a class="btn btn-secundario" asp-action="ExportarCsv"><i class="bi bi-download"></i> Descargar CSV</a>
+</section>
+
+<div class="tabla-card">
+    <div class="table-responsive">
+        <table class="table tabla-app tabla-reporte">
+            <thead>
+                <tr>
+                    <th>Evento</th>
+                    <th>Fecha</th>
+                    <th>Ocupación</th>
+                    <th class="text-end">Vendidos</th>
+                    <th class="text-end">Precio</th>
+                    <th class="text-end">Ingresos</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center py-4">No hay eventos registrados.</td></tr>
+                }
+                @foreach (var venta in Model)
+                {
+                    <tr>
+                        <td>@venta.NombreEvento</td>
+                        <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <div class="barra-ocupacion barra-pequena" role="progressbar" aria-label="Ocupación de @venta.NombreEvento"
+                                 aria-valuenow="@venta.PorcentajeOcupacion" aria-valuemin="0" aria-valuemax="100">
+                                <span style="width:@(venta.PorcentajeOcupacion)%"></span>
+                            </div>
+                            <small>@venta.PorcentajeOcupacion%</small>
+                        </td>
+                        <td class="text-end">@venta.BoletosVendidos / @venta.Capacidad</td>
+                        <td class="text-end">@Formato.Colones(venta.Precio)</td>
+                        <td class="text-end">@Formato.Colones(venta.Ingresos)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3">Total</th>
+                    <th class="text-end">@totalVendidos</th>
+                    <th></th>
+                    <th class="text-end">@Formato.Colones(totalIngresos)</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

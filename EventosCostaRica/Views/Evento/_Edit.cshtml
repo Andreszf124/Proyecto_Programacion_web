@@ -1,0 +1,22 @@
+@model EventoDto
+
+<div class="modal fade" id="modalEditarEvento" tabindex="-1" aria-labelledby="modalEditarEventoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-app">
+            <form id="formEditarEvento" asp-controller="Evento" asp-action="ActualizarEvento" method="post" novalidate>
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modalEditarEventoLabel">Editar evento</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input asp-for="Id" type="hidden" id="IdEditar" />
+                    @await Html.PartialAsync("_CamposEvento", Model, new ViewDataDictionary(ViewData) { { "Sufijo", "Editar" } })
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-principal" id="btnEditarEvento">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

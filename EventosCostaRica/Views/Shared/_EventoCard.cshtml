@@ -1,0 +1,27 @@
+@model EventoDto
+
+<a class="evento-card" asp-controller="Evento" asp-action="Detalle" asp-route-id="@Model.Id">
+    <div class="evento-card-banner">
+        <img src="@Model.Banner" alt="Banner de @Model.Nombre" loading="lazy" />
+        <span class="evento-fecha-bloque">
+            <strong>@Model.Fecha!.Value.Day</strong>
+            <span>@Formato.MesCorto(Model.Fecha.Value)</span>
+        </span>
+    </div>
+    <div class="evento-card-cuerpo">
+        <h2>@Model.Nombre</h2>
+        <p class="evento-lugar"><i class="bi bi-geo-alt"></i> @Model.Lugar</p>
+        <p class="evento-hora"><i class="bi bi-clock"></i> @Formato.Hora(Model.Fecha.Value)</p>
+        <div class="evento-card-pie">
+            <span class="evento-precio">@Formato.Colones(Model.Precio ?? 0)</span>
+            @if (Model.Vendido)
+            {
+                <span class="estado estado-vendido">Vendido</span>
+            }
+            else
+            {
+                <span class="estado estado-disponible">@Model.AsientosDisponibles asientos libres</span>
+            }
+        </div>
+    </div>
+</a>

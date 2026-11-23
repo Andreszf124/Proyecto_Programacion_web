@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<section class="encabezado-pagina">
+    <div>
+        <h1>Usuarios</h1>
+        <p>Administre quién puede ingresar al sistema y con qué rol.</p>
+    </div>
+    <button type="button" class="btn btn-principal" data-bs-toggle="modal" data-bs-target="#modalCrearUsuario">
+        <i class="bi bi-person-plus"></i> Nuevo usuario
+    </button>
+</section>
+
+<div class="tabla-card">
+    <table id="tblUsuario" class="table tabla-app" style="width:100%">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_Create", new UsuarioDto())
+@await Html.PartialAsync("_Edit", new UsuarioDto())
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/usuario.js" asp-append-version="true"></script>
+}

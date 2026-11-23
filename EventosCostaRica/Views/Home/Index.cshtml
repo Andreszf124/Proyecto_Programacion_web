@@ -1,0 +1,34 @@
+﻿@model List<EventoDto>
+@{
+    ViewData["Title"] = "Próximos eventos";
+}
+
+<section class="encabezado-pagina">
+    <div>
+        <h1>Próximos eventos</h1>
+        <p>Hola, @User.Identity?.Name. Escoja un evento para ver los detalles y elegir sus asientos.</p>
+    </div>
+    <span class="conteo-eventos">@Model.Count @(Model.Count == 1 ? "evento" : "eventos") en agenda</span>
+</section>
+
+@if (Model.Count == 0)
+{
+    <div class="estado-vacio">
+        <i class="bi bi-calendar2-x"></i>
+        <h2>No hay eventos próximos</h2>
+        <p>Cuando se publiquen nuevos eventos aparecerán en esta página.</p>
+        @if (User.IsInRole(Rol.Administrador))
+        {
+            <a class="btn btn-principal" asp-controller="Evento" asp-action="Index">Crear un evento</a>
+        }
+    </div>
+}
+else
+{
+    <div class="eventos-grid">
+        @foreach (var evento in Model)
+        {
+            <partial name="_EventoCard" model="evento" />
+        }
+    </div>
+}

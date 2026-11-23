@@ -1,0 +1,36 @@
+@model UsuarioDto
+@{
+    var sufijo = ViewData["Sufijo"]?.ToString();
+    var esEdicion = sufijo == "Editar";
+    var roles = ViewBag.Roles as List<RolDto> ?? new List<RolDto>();
+}
+
+<div class="mb-3">
+    <label asp-for="Nombre" for="Nombre@(sufijo)" class="form-label">Nombre completo</label>
+    <input asp-for="Nombre" id="Nombre@(sufijo)" class="form-control" maxlength="100" />
+    <span asp-validation-for="Nombre" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Correo" for="Correo@(sufijo)" class="form-label">Correo</label>
+    <input asp-for="Correo" id="Correo@(sufijo)" class="form-control" maxlength="150" autocomplete="off" />
+    <span asp-validation-for="Correo" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Contrasena" for="Contrasena@(sufijo)" class="form-label">Contraseña</label>
+    <input asp-for="Contrasena" id="Contrasena@(sufijo)" class="form-control" autocomplete="new-password" aria-describedby="ayudaContrasena@(sufijo)" />
+    <div id="ayudaContrasena@(sufijo)" class="form-text">
+        @(esEdicion ? "Déjela vacía para conservar la contraseña actual." : "Mínimo 8 caracteres, con letras y números.")
+    </div>
+    <span asp-validation-for="Contrasena" class="text-danger small"></span>
+</div>
+<div class="mb-1">
+    <label asp-for="Fkrol" for="Fkrol@(sufijo)" class="form-label">Rol</label>
+    <select asp-for="Fkrol" id="Fkrol@(sufijo)" class="form-select">
+        <option value="">Seleccione un rol</option>
+        @foreach (var rol in roles)
+        {
+            <option value="@rol.Id">@rol.Nombre</option>
+        }
+    </select>
+    <span asp-validation-for="Fkrol" class="text-danger small"></span>
+</div>

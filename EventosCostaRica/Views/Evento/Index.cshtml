@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Administrar eventos";
+}
+
+<section class="encabezado-pagina">
+    <div>
+        <h1>Administrar eventos</h1>
+        <p>Cree, edite o elimine los eventos que se muestran en la página de inicio.</p>
+    </div>
+    <button type="button" class="btn btn-principal" data-bs-toggle="modal" data-bs-target="#modalCrearEvento">
+        <i class="bi bi-plus-lg"></i> Nuevo evento
+    </button>
+</section>
+
+<div class="tabla-card">
+    <table id="tblEvento" class="table tabla-app" style="width:100%">
+        <thead>
+            <tr>
+                <th>Banner</th>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Lugar</th>
+                <th>Precio</th>
+                <th>Vendidos</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_Create", new EventoDto())
+@await Html.PartialAsync("_Edit", new EventoDto())
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/evento.js" asp-append-version="true"></script>
+}

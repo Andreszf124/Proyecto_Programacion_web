@@ -1,0 +1,50 @@
+@model List<MisBoletosDto>
+@{
+    ViewData["Title"] = "Mis boletos";
+}
+
+<section class="encabezado-pagina">
+    <div>
+        <h1>Mis boletos</h1>
+        <p>Presente el código de sus asientos en la entrada del evento.</p>
+    </div>
+</section>
+
+@if (Model.Count == 0)
+{
+    <div class="estado-vacio">
+        <i class="bi bi-ticket-perforated"></i>
+        <h2>Todavía no tiene boletos</h2>
+        <p>Cuando compre asientos para un evento aparecerán aquí.</p>
+        <a class="btn btn-principal" asp-controller="Home" asp-action="Index">Ver próximos eventos</a>
+    </div>
+}
+else
+{
+    <div class="lista-boletos">
+        @foreach (var boleto in Model)
+        {
+            <article class="boleto @(boleto.YaPaso ? "boleto-pasado" : "")">
+                <div class="boleto-principal">
+                    @if (boleto.YaPaso)
+                    {
+                        <span class="estado estado-pasado">Evento realizado</span>
+                    }
+                    <h2>@boleto.NombreEvento</h2>
+                    <p><i class="bi bi-calendar-event"></i> @Formato.FechaLarga(boleto.Fecha), @Formato.Hora(boleto.Fecha)</p>
+                    <p><i class="bi bi-geo-alt"></i> @boleto.Lugar</p>
+                </div>
+                <div class="boleto-talon">
+                    <span class="boleto-etiqueta">@(boleto.Asientos.Count == 1 ? "Asiento" : "Asientos")</span>
+                    <ul class="chips-asientos">
+                        @foreach (var asiento in boleto.Asientos)
+                        {
+                            <li>@asiento</li>
+                        }
+                    </ul>
+                    <span class="boleto-total">@boleto.Asientos.Count × @Formato.Colones(boleto.Precio) = <strong>@Formato.Colones(boleto.Total)</strong></span>
+                </div>
+            </article>
+        }
+    </div>
+}

@@ -1,0 +1,67 @@
+@model EventoDto
+@{
+    ViewData["Title"] = Model.Nombre;
+    var fecha = Model.Fecha!.Value;
+    var yaPaso = fecha < DateTime.Now;
+}
+
+<nav aria-label="Ruta de navegación" class="ruta">
+    <a asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left"></i> Próximos eventos</a>
+</nav>
+
+<article class="detalle-evento">
+    <div class="detalle-banner">
+        <img src="@Model.Banner" alt="Banner de @Model.Nombre" />
+    </div>
+
+    <div class="detalle-contenido">
+        <div class="detalle-info">
+            <h1>@Model.Nombre</h1>
+            <p class="detalle-descripcion">@Model.Descripcion</p>
+
+            <dl class="detalle-datos">
+                <div>
+                    <dt><i class="bi bi-calendar-event"></i> Fecha</dt>
+                    <dd>@Formato.FechaLarga(fecha)</dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-clock"></i> Hora</dt>
+                    <dd>@Formato.Hora(fecha)</dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-geo-alt"></i> Lugar</dt>
+                    <dd>@Model.Lugar</dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-cash-coin"></i> Precio por asiento</dt>
+                    <dd>@Formato.Colones(Model.Precio ?? 0)</dd>
+                </div>
+            </dl>
+        </div>
+
+        <aside class="detalle-compra" aria-label="Disponibilidad">
+            @if (yaPaso)
+            {
+                <span class="estado estado-pasado">Evento realizado</span>
+                <p>Este evento ya se realizó y no tiene boletos a la venta.</p>
+            }
+            else if (Model.Vendido)
+            {
+                <span class="estado estado-vendido">Vendido</span>
+                <p>Se vendieron los @Model.Capacidad asientos de este evento.</p>
+            }
+            else
+            {
+                <span class="estado estado-disponible">Disponible</span>
+                <p class="detalle-disponibles"><strong>@Model.AsientosDisponibles</strong> de @Model.Capacidad asientos libres</p>
+                <div class="barra-ocupacion" role="progressbar" aria-label="Asientos vendidos"
+                     aria-valuenow="@Model.BoletosVendidos" aria-valuemin="0" aria-valuemax="@Model.Capacidad">
+                    <span style="width:@(Model.BoletosVendidos * 100 / Model.Capacidad)%"></span>
+                </div>
+                <a class="btn btn-principal w-100" asp-controller="Boleto" asp-action="Comprar" asp-route-id="@Model.Id">
+                    <i class="bi bi-grid-3x3-gap"></i> Elegir asientos
+                </a>
+            }
+        </aside>
+    </div>
+</article>

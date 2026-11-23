@@ -1,0 +1,16 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+    Layout = User.Identity?.IsAuthenticated == true ? "_Layout" : "_LayoutCuenta";
+}
+
+<section class="mensaje-cuenta">
+    <i class="bi bi-exclamation-octagon"></i>
+    <h1>Ocurrió un error inesperado</h1>
+    <p>No se pudo completar la solicitud. Intente de nuevo en unos minutos.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-muted">Código de seguimiento: <code>@Model.RequestId</code></p>
+    }
+    <a class="btn btn-principal" asp-controller="Home" asp-action="Index">Ir a próximos eventos</a>
+</section>

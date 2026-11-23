@@ -1,0 +1,20 @@
+@model int
+@{
+    ViewData["Title"] = Model == 404 ? "Página no encontrada" : "Error";
+    Layout = User.Identity?.IsAuthenticated == true ? "_Layout" : "_LayoutCuenta";
+}
+
+<section class="mensaje-cuenta">
+    <i class="bi bi-signpost-split"></i>
+    @if (Model == 404)
+    {
+        <h1>No encontramos esa página</h1>
+        <p>Es posible que el evento ya no exista o que la dirección esté mal escrita.</p>
+    }
+    else
+    {
+        <h1>No se pudo completar la solicitud</h1>
+        <p>Código @Model. Intente de nuevo desde la página de inicio.</p>
+    }
+    <a class="btn btn-principal" asp-controller="Home" asp-action="Index">Ir a próximos eventos</a>
+</section>

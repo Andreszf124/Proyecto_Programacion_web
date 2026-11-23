@@ -1,6 +1,0 @@
-@model IReadOnlyList<Proyecto_Programacion_web.Domain.Entities.Pago>
-@{ ViewData["Title"] = "Pagos"; }
-<h1 class="h3 mb-3">Pagos registrados</h1>
-<table class="table table-striped"><thead><tr><th>Fecha</th><th>Monto</th><th>Método</th><th>Membresía</th></tr></thead><tbody>
-@foreach (var pago in Model) { <tr><td>@pago.Fecha.ToString("dd/MM/yyyy")</td><td>₡ @pago.Monto.ToString("N2")</td><td>@pago.Metodo</td><td>@pago.MembresiaId</td></tr> }
-</tbody></table>

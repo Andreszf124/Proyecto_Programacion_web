@@ -1,0 +1,54 @@
+@model EventoDto
+@{
+    var sufijo = ViewData["Sufijo"]?.ToString();
+}
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Nombre" for="Nombre@(sufijo)" class="form-label">Nombre del evento</label>
+        <input asp-for="Nombre" id="Nombre@(sufijo)" class="form-control" maxlength="150" />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Precio" for="Precio@(sufijo)" class="form-label">Precio por asiento (₡)</label>
+        <input asp-for="Precio" id="Precio@(sufijo)" class="form-control" type="number" min="0" step="500" />
+        <span asp-validation-for="Precio" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Fecha" for="Fecha@(sufijo)" class="form-label">Fecha y hora</label>
+        <input asp-for="Fecha" id="Fecha@(sufijo)" class="form-control" type="datetime-local" />
+        <span asp-validation-for="Fecha" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Lugar" for="Lugar@(sufijo)" class="form-label">Lugar</label>
+        <input asp-for="Lugar" id="Lugar@(sufijo)" class="form-control" maxlength="150" placeholder="Ej. Teatro Nacional, San José" />
+        <span asp-validation-for="Lugar" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Descripcion" for="Descripcion@(sufijo)" class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" id="Descripcion@(sufijo)" class="form-control" rows="3" maxlength="1000"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger small"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Banner" for="Banner@(sufijo)" class="form-label">Banner (dirección de la imagen)</label>
+        <input asp-for="Banner" id="Banner@(sufijo)" class="form-control campo-banner" list="bannersDisponibles" placeholder="/img/eventos/jazz.svg o https://..." aria-describedby="ayudaBanner@(sufijo)" />
+        <div id="ayudaBanner@(sufijo)" class="form-text">Use una imagen de la carpeta /img/eventos o una dirección web.</div>
+        <span asp-validation-for="Banner" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <span class="form-label d-block">Vista previa</span>
+        <img class="banner-previa" src="/img/eventos/jazz.svg" alt="Vista previa del banner" />
+    </div>
+</div>
+
+@if (sufijo == "Crear")
+{
+    <datalist id="bannersDisponibles">
+        <option value="/img/eventos/jazz.svg"></option>
+        <option value="/img/eventos/sinfonica.svg"></option>
+        <option value="/img/eventos/comedia.svg"></option>
+        <option value="/img/eventos/acustico.svg"></option>
+        <option value="/img/eventos/cafe.svg"></option>
+        <option value="/img/eventos/feria.svg"></option>
+    </datalist>
+}

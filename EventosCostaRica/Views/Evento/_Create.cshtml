@@ -1,0 +1,21 @@
+@model EventoDto
+
+<div class="modal fade" id="modalCrearEvento" tabindex="-1" aria-labelledby="modalCrearEventoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-app">
+            <form id="formCrearEvento" asp-controller="Evento" asp-action="CrearEvento" method="post" novalidate>
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modalCrearEventoLabel">Nuevo evento</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    @await Html.PartialAsync("_CamposEvento", Model, new ViewDataDictionary(ViewData) { { "Sufijo", "Crear" } })
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-principal" id="btnGuardarEvento">Crear evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

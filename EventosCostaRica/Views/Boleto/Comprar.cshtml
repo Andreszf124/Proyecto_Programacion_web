@@ -1,0 +1,76 @@
+@model EventoDto
+@{
+    ViewData["Title"] = "Comprar boletos";
+    var ocupados = ViewData["AsientosOcupados"] as List<string> ?? new List<string>();
+    var fecha = Model.Fecha!.Value;
+}
+
+<nav aria-label="Ruta de navegación" class="ruta">
+    <a asp-controller="Evento" asp-action="Detalle" asp-route-id="@Model.Id"><i class="bi bi-arrow-left"></i> Volver al evento</a>
+</nav>
+
+<section class="encabezado-pagina">
+    <div>
+        <h1>@Model.Nombre</h1>
+        <p>@Formato.FechaLarga(fecha), @Formato.Hora(fecha), en @Model.Lugar</p>
+    </div>
+</section>
+
+<div class="compra-layout" id="compra"
+     data-id-evento="@Model.Id"
+     data-precio="@((Model.Precio ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture))"
+     data-maximo="@Boleto.MaximoPorCompra">
+
+    <section class="mapa-asientos" aria-label="Mapa de asientos">
+        <div class="escenario">Escenario</div>
+
+        <div class="filas-asientos">
+            @for (var fila = 0; fila < Evento.CantidadFilas; fila++)
+            {
+                var letra = Boleto.FilasValidas[fila];
+                <div class="fila-asientos">
+                    <span class="fila-letra" aria-hidden="true">@letra</span>
+                    @for (var numero = 1; numero <= Evento.AsientosPorFila; numero++)
+                    {
+                        var codigo = $"{letra}{numero}";
+                        var estaOcupado = ocupados.Contains(codigo);
+                        <button type="button"
+                                class="asiento @(estaOcupado ? "ocupado" : "")"
+                                data-asiento="@codigo"
+                                aria-pressed="false"
+                                aria-label="Asiento @codigo@(estaOcupado ? ", vendido" : "")"
+                                disabled="@estaOcupado">
+                            @numero
+                        </button>
+                    }
+                    <span class="fila-letra" aria-hidden="true">@letra</span>
+                </div>
+            }
+        </div>
+
+        <ul class="leyenda">
+            <li><span class="asiento-muestra"></span> Libre</li>
+            <li><span class="asiento-muestra seleccionado"></span> Seleccionado</li>
+            <li><span class="asiento-muestra ocupado"></span> Vendido</li>
+        </ul>
+    </section>
+
+    <aside class="resumen-compra" aria-live="polite">
+        <h2>Su selección</h2>
+        <p class="resumen-vacio" id="resumenVacio">Toque los asientos libres en el mapa para agregarlos.</p>
+        <ul class="chips-asientos" id="listaSeleccion"></ul>
+
+        <dl class="resumen-totales">
+            <div><dt>Precio por asiento</dt><dd>@Formato.Colones(Model.Precio ?? 0)</dd></div>
+            <div><dt>Asientos</dt><dd id="cantidadSeleccion">0</dd></div>
+            <div class="resumen-total"><dt>Total</dt><dd id="totalCompra">₡0</dd></div>
+        </dl>
+
+        <button type="button" class="btn btn-principal w-100" id="btnComprar" disabled>Comprar boletos</button>
+        <p class="resumen-nota">Máximo @Boleto.MaximoPorCompra asientos por compra. Esta compra no incluye pago en línea.</p>
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="~/js/compra.js" asp-append-version="true"></script>
+}

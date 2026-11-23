@@ -1,5 +1,0 @@
-@model Proyecto_Programacion_web.Models.PerfilViewModel
-@{ ViewData["Title"] = "Mi perfil"; }
-<h1 class="h3 mb-3">Mi perfil</h1>
-@if (TempData["Mensaje"] is string mensaje) { <div class="alert alert-success">@mensaje</div> }
-<form asp-action="Index" method="post"><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="mb-3"><label asp-for="NombreCompleto" class="form-label"></label><input asp-for="NombreCompleto" class="form-control" /></div><div class="mb-3"><label asp-for="Correo" class="form-label"></label><input asp-for="Correo" class="form-control" readonly /></div><div class="mb-3"><label asp-for="Telefono" class="form-label"></label><input asp-for="Telefono" class="form-control" /></div><div class="mb-3"><label asp-for="Objetivo" class="form-label"></label><textarea asp-for="Objetivo" class="form-control"></textarea></div><div class="mb-3"><label asp-for="Informacion" class="form-label"></label><textarea asp-for="Informacion" class="form-control"></textarea></div><button class="btn btn-primary" type="submit">Guardar perfil</button></form>

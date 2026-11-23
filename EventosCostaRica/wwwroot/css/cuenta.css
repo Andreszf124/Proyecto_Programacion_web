@@ -1,0 +1,103 @@
+.pagina-cuenta {
+    background: var(--tinta);
+    background-image: radial-gradient(rgba(255, 255, 255, .07) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+}
+
+.cuenta-contenedor {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 2rem 1rem;
+}
+
+/* El formulario de acceso tiene forma de boleto: talon a la izquierda y muescas en la perforacion */
+.boleto-cuenta {
+    --muesca: 16px;
+    --ancho-talon: 300px;
+    display: grid;
+    grid-template-columns: var(--ancho-talon) minmax(0, 420px);
+    width: 100%;
+    max-width: 720px;
+}
+
+.boleto-cuenta-talon {
+    padding: 2.25rem 2rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 100% 0, transparent var(--muesca), var(--guaria) calc(var(--muesca) + 1px)) top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent var(--muesca), var(--guaria) calc(var(--muesca) + 1px)) bottom / 100% 51% no-repeat;
+    border-radius: 14px 0 0 14px;
+}
+
+.boleto-cuenta-talon .brand-mark {
+    color: var(--guaria);
+    background: #fff;
+}
+
+.boleto-cuenta-talon h1 {
+    margin: 1.25rem 0 .75rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.boleto-cuenta-talon p {
+    margin: 0;
+    color: rgba(255, 255, 255, .85);
+}
+
+.boleto-cuenta-cuerpo {
+    padding: 2.25rem 2.25rem 2rem;
+    background:
+        radial-gradient(circle at 0 0, transparent var(--muesca), var(--superficie) calc(var(--muesca) + 1px)) top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 100%, transparent var(--muesca), var(--superficie) calc(var(--muesca) + 1px)) bottom / 100% 51% no-repeat;
+    border-left: 2px dashed var(--linea);
+    border-radius: 0 14px 14px 0;
+}
+
+.boleto-cuenta-cuerpo h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.cuenta-alterna {
+    margin: 1.25rem 0 0;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+.pagina-cuenta .mensaje-cuenta {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .boleto-cuenta {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+    }
+
+    .boleto-cuenta-talon {
+        padding: 1.5rem 1.75rem;
+        background: var(--guaria);
+        border-radius: 14px 14px 0 0;
+    }
+
+    .boleto-cuenta-talon p {
+        display: none;
+    }
+
+    .boleto-cuenta-talon h1 {
+        margin-bottom: 0;
+        font-size: 1.5rem;
+    }
+
+    .boleto-cuenta-cuerpo {
+        padding: 1.75rem;
+        background: var(--superficie);
+        border-left: 0;
+        border-top: 2px dashed var(--linea);
+        border-radius: 0 0 14px 14px;
+    }
+}
