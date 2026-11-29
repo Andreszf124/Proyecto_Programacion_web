@@ -17,7 +17,6 @@ namespace EventosCostaRica.Application.Dtos
         public string Correo { get; set; } = string.Empty;
 
         [DataType(DataType.Password)]
-        [StringLength(50, ErrorMessage = "La contraseña no puede tener más de 50 caracteres.")]
         public string? Contrasena { get; set; }
 
         [Required(ErrorMessage = "Debe seleccionar un rol.")]

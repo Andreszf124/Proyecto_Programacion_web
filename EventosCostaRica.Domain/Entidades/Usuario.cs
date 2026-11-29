@@ -6,6 +6,8 @@ public partial class Usuario
 {
     public const int LargoMinimoContrasena = 8;
 
+    public const int LargoMaximoContrasena = 50;
+
     public int Id { get; set; }
 
     public string Nombre { get; set; } = null!;
@@ -31,6 +33,7 @@ public partial class Usuario
     {
         return !string.IsNullOrWhiteSpace(contrasena)
             && contrasena.Length >= LargoMinimoContrasena
+            && contrasena.Length <= LargoMaximoContrasena
             && Regex.IsMatch(contrasena, "[A-Za-z]")
             && Regex.IsMatch(contrasena, "[0-9]");
     }

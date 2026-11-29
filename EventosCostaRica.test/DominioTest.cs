@@ -57,6 +57,7 @@ namespace EventosCostaRica.test
         [InlineData("corta1", false)]
         [InlineData("SoloLetras", false)]
         [InlineData("12345678", false)]
+        [InlineData("Clave1234Clave1234Clave1234Clave1234Clave1234Clave1", false)]
         public void Usuario_ContrasenaSegura_RetornaResultadoEsperado(string contrasena, bool esperado)
         {
             Assert.Equal(esperado, Usuario.ValidarReglaNegocioContrasenaSegura(contrasena));

@@ -16,7 +16,6 @@ namespace EventosCostaRica.Application.Dtos
 
         [Required(ErrorMessage = "La contraseña es obligatoria.")]
         [DataType(DataType.Password)]
-        [StringLength(50, ErrorMessage = "La contraseña no puede tener más de 50 caracteres.")]
         public string Contrasena { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Debe confirmar la contraseña.")]
