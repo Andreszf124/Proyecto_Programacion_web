@@ -44,8 +44,8 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Contrasena).HasMaxLength(200);
             entity.Property(e => e.Fkrol).HasColumnName("FKRol");
             entity.Property(e => e.FechaCreacion)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
+                .HasDefaultValueSql("(datetime('now', 'localtime'))")
+                .HasColumnType("DATETIME");
 
             entity.HasOne(d => d.FkrolNavigation).WithMany(p => p.Usuarios)
                 .HasForeignKey(d => d.Fkrol)
@@ -63,11 +63,11 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Descripcion).HasMaxLength(1000);
             entity.Property(e => e.Lugar).HasMaxLength(150);
             entity.Property(e => e.Banner).HasMaxLength(500);
-            entity.Property(e => e.Precio).HasColumnType("decimal(10, 2)");
-            entity.Property(e => e.Fecha).HasColumnType("datetime");
+            entity.Property(e => e.Precio).HasColumnType("DECIMAL(10,2)");
+            entity.Property(e => e.Fecha).HasColumnType("DATETIME");
             entity.Property(e => e.FechaCreacion)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
+                .HasDefaultValueSql("(datetime('now', 'localtime'))")
+                .HasColumnType("DATETIME");
         });
 
         modelBuilder.Entity<Boleto>(entity =>
@@ -81,8 +81,8 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Fkusuario).HasColumnName("FKUsuario");
             entity.Property(e => e.Fila).HasMaxLength(1).IsFixedLength();
             entity.Property(e => e.FechaCompra)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
+                .HasDefaultValueSql("(datetime('now', 'localtime'))")
+                .HasColumnType("DATETIME");
 
             entity.HasOne(d => d.FkeventoNavigation).WithMany(p => p.Boletos)
                 .HasForeignKey(d => d.Fkevento)

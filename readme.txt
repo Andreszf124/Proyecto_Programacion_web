@@ -14,14 +14,14 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
    a. Arquitectura (solucion EventosCostaRica.slnx, .NET 10, arquitectura por capas)
       - EventosCostaRica.Domain: entidades (Rol, Usuario, Evento, Boleto) y sus reglas de negocio.
       - EventosCostaRica.Infrastructure: ApplicationDbContext (EF Core con Fluent API), repositorio generico
-        y repositorios especificos, script de base de datos (Scripts/EventosCostaRica.sql).
+        y repositorios especificos, base de datos SQLite (EventosCostaRica.db) y su script (Scripts/EventosCostaRica.sql).
       - EventosCostaRica.Application: DTOs, mapeo con AutoMapper y servicios con la logica de la aplicacion.
       - EventosCostaRica: aplicacion web ASP.NET Core MVC (controladores, vistas Razor, middleware, wwwroot).
       - EventosCostaRica.test: pruebas unitarias con xUnit y Moq.
 
    b. Paquetes NuGet
       - Microsoft.EntityFrameworkCore 10.0.12
-      - Microsoft.EntityFrameworkCore.SqlServer 10.0.12
+      - Microsoft.EntityFrameworkCore.Sqlite 10.0.12
       - Microsoft.EntityFrameworkCore.Design / Tools 10.0.12
       - AutoMapper 16.3.0
       - BCrypt.Net-Next 4.2.0 (cifrado de contrasenas)
@@ -38,10 +38,10 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
         DTO, Mapper (AutoMapper), Middleware para manejo global de excepciones, MVC.
 
 4. Como ejecutar
-   1) Ejecutar en SQL Server el script EventosCostaRica.Infrastructure/Scripts/EventosCostaRica.sql
-      (crea la base EventosCostaRica con datos de ejemplo).
-   2) Revisar la cadena de conexion en EventosCostaRica/appsettings.json (por defecto Server=.).
-   3) Ejecutar el proyecto EventosCostaRica.
+   1) Ejecutar el proyecto EventosCostaRica. La base de datos SQLite ya viene con datos de ejemplo en
+      EventosCostaRica.Infrastructure/EventosCostaRica.db, no hace falta instalar SQL Server.
+   2) Para dejar la base como al inicio se puede ejecutar el script
+      EventosCostaRica.Infrastructure/Scripts/EventosCostaRica.sql sobre ese archivo (por ejemplo con DB Browser for SQLite).
 
    Usuarios de prueba:
    - Administrador: admin@eventoscr.com / Admin1234

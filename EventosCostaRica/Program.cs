@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using EventosCostaRica.Application.Mapping;
 using EventosCostaRica.Application.Services;
@@ -16,8 +17,12 @@ builder.Services.AddControllersWithViews(options =>
 
 builder.Services.AddAntiforgery(options => options.HeaderName = "RequestVerificationToken");
 
+// La ruta del archivo .db es relativa a la carpeta del proyecto web
+var conexion = new SqliteConnectionStringBuilder(builder.Configuration.GetConnectionString("DefaultConnection"));
+conexion.DataSource = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, conexion.DataSource));
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlite(conexion.ConnectionString));
 
 builder.Services.AddScoped<IRolRepository, RolRepository>();
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
