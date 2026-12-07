@@ -1,5 +1,6 @@
 using EventosCostaRica.Application.Dtos;
 using EventosCostaRica.Application.Services;
+using EventosCostaRica.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,6 +19,7 @@ public class EventosController : ControllerBase
 
     [HttpGet]
     [AllowAnonymous]
+    [EndpointSummary("Obtiene todos los eventos")]
     public async Task<ActionResult<List<EventoDto>>> ObtenerEventos(CancellationToken cancellationToken)
     {
         return Ok(await _eventoServicio.ObtenerEventosAsync(cancellationToken));
@@ -25,6 +27,7 @@ public class EventosController : ControllerBase
 
     [HttpGet("{id:int}")]
     [AllowAnonymous]
+    [EndpointSummary("Obtiene el detalle de un evento")]
     public async Task<ActionResult<EventoDto>> ObtenerEvento(int id, CancellationToken cancellationToken)
     {
         var evento = await _eventoServicio.ObtenerEventoPorIdAsync(id, cancellationToken);
@@ -32,7 +35,8 @@ public class EventosController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize]
+    [Authorize(Roles = Rol.Administrador)]
+    [EndpointSummary("Crea un evento (solo administrador)")]
     public async Task<IActionResult> CrearEvento([FromBody] EventoDto evento, CancellationToken cancellationToken)
     {
         var respuesta = await _eventoServicio.CrearEventoAsync(evento, cancellationToken);
@@ -40,7 +44,8 @@ public class EventosController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    [Authorize]
+    [Authorize(Roles = Rol.Administrador)]
+    [EndpointSummary("Actualiza un evento (solo administrador)")]
     public async Task<IActionResult> ActualizarEvento(int id, [FromBody] EventoDto evento, CancellationToken cancellationToken)
     {
         evento.Id = id;
@@ -49,7 +54,8 @@ public class EventosController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
-    [Authorize]
+    [Authorize(Roles = Rol.Administrador)]
+    [EndpointSummary("Elimina un evento sin boletos vendidos (solo administrador)")]
     public async Task<IActionResult> EliminarEvento(int id, CancellationToken cancellationToken)
     {
         var respuesta = await _eventoServicio.EliminarEventoAsync(id, cancellationToken);

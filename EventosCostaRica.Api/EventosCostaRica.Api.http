@@ -1,6 +1,53 @@
-@EventosCostaRica.Api_HostAddress = http://localhost:5117
+@host = http://localhost:5117
 
-GET {{EventosCostaRica.Api_HostAddress}}/weatherforecast/
+GET {{host}}/api/eventos
 Accept: application/json
+
+###
+
+GET {{host}}/api/eventos/1
+Accept: application/json
+
+###
+
+GET {{host}}/api/boletos/evento/1/ocupados
+Accept: application/json
+
+###
+
+# @name login
+POST {{host}}/api/cuenta/login
+Content-Type: application/json
+
+{
+  "correo": "admin@eventoscr.com",
+  "contrasena": "Admin1234"
+}
+
+###
+
+POST {{host}}/api/eventos
+Content-Type: application/json
+Cookie: {{login.response.headers.Set-Cookie}}
+
+{
+  "nombre": "Concierto desde la API",
+  "descripcion": "Evento creado desde el archivo .http",
+  "lugar": "Teatro Nacional, San José",
+  "fecha": "2027-06-12T20:00:00",
+  "precio": 10000,
+  "banner": "/img/eventos/jazz.svg"
+}
+
+###
+
+POST {{host}}/api/boletos
+Content-Type: application/json
+Cookie: {{login.response.headers.Set-Cookie}}
+
+{
+  "fkevento": 1,
+  "asientos": [ "J9", "J10" ]
+}
 
 ###

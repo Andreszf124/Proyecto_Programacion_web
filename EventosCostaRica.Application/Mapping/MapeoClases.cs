@@ -1,6 +1,7 @@
 using AutoMapper;
 using EventosCostaRica.Application.Dtos;
 using EventosCostaRica.Domain;
+using EventosCostaRica.Infrastructure.ApiEventos;
 
 namespace EventosCostaRica.Application.Mapping
 {
@@ -27,6 +28,8 @@ namespace EventosCostaRica.Application.Mapping
             CreateMap<EventoDto, Evento>()
                 .ForMember(destino => destino.Boletos, opciones => opciones.Ignore())
                 .ForMember(destino => destino.FechaCreacion, opciones => opciones.Ignore());
+
+            CreateMap<EventoConsultaResult, EventoDto>();
 
             CreateMap<Evento, ReporteVentaDto>()
                 .ForMember(destino => destino.IdEvento, opciones => opciones.MapFrom(origen => origen.Id))

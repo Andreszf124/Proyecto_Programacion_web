@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "Web y APIs",
+    "Projects": [
+      {
+        "Path": "EventosCostaRica.ApiConsulta\\EventosCostaRica.ApiConsulta.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "EventosCostaRica.Api\\EventosCostaRica.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "EventosCostaRica\\EventosCostaRica.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      }
+    ]
+  }
+]

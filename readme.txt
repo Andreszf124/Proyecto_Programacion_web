@@ -14,14 +14,26 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
    a. Arquitectura (solucion EventosCostaRica.slnx, .NET 10, arquitectura por capas)
       - EventosCostaRica.Domain: entidades (Rol, Usuario, Evento, Boleto) y sus reglas de negocio.
       - EventosCostaRica.Infrastructure: ApplicationDbContext (EF Core con Fluent API), repositorio generico
-        y repositorios especificos, base de datos SQLite (EventosCostaRica.db) y su script (Scripts/EventosCostaRica.sql).
+        y repositorios especificos, base de datos SQLite (EventosCostaRica.db) y su script (Scripts/EventosCostaRica.sql),
+        cliente HTTP que consume la API de consulta (ApiEventos/ConsultaEventosAPI).
       - EventosCostaRica.Application: DTOs, mapeo con AutoMapper y servicios con la logica de la aplicacion.
       - EventosCostaRica: aplicacion web ASP.NET Core MVC (controladores, vistas Razor, middleware, wwwroot).
+        La pagina de inicio obtiene los proximos eventos desde EventosCostaRica.ApiConsulta con HttpClient;
+        si la API no esta en ejecucion los lee directamente de la base de datos.
+      - EventosCostaRica.ApiConsulta: Minimal API de solo lectura (http://localhost:5091), endpoints en
+        Endpoints/ConsultaEventosEndpoints.cs: GET api/consulta/eventos/proximos y GET api/consulta/eventos/{id}.
+        Documentacion OpenAPI en http://localhost:5091/scalar/v1.
+      - EventosCostaRica.Api: API REST (http://localhost:5117) con inicio de sesion por cookie.
+        GET api/eventos, GET api/eventos/{id}, GET api/boletos/evento/{id}/ocupados (publicos),
+        POST api/cuenta/login, POST api/cuenta/logout, POST api/boletos (usuario con sesion),
+        POST/PUT/DELETE api/eventos (solo administrador). Ejemplos en EventosCostaRica.Api.http.
+        Documentacion OpenAPI en http://localhost:5117/scalar/v1.
       - EventosCostaRica.test: pruebas unitarias con xUnit y Moq.
 
    b. Paquetes NuGet
       - Microsoft.EntityFrameworkCore 10.0.12
       - Microsoft.EntityFrameworkCore.Sqlite 10.0.12
+      - Microsoft.AspNetCore.OpenApi 10.0.12 y Scalar.AspNetCore 2.19.0 (documentacion de las APIs)
       - Microsoft.EntityFrameworkCore.Design / Tools 10.0.12
       - AutoMapper 16.3.0
       - BCrypt.Net-Next 4.2.0 (cifrado de contrasenas)
@@ -38,9 +50,12 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
         DTO, Mapper (AutoMapper), Middleware para manejo global de excepciones, MVC.
 
 4. Como ejecutar
-   1) Ejecutar el proyecto EventosCostaRica. La base de datos SQLite ya viene con datos de ejemplo en
-      EventosCostaRica.Infrastructure/EventosCostaRica.db, no hace falta instalar SQL Server.
-   2) Para dejar la base como al inicio se puede ejecutar el script
+   1) En Visual Studio escoger el perfil de inicio "Web y APIs" (junto al boton de ejecutar), que levanta
+      la aplicacion web y las dos APIs. Tambien se puede ejecutar solo el proyecto EventosCostaRica.
+      La base de datos SQLite ya viene con datos de ejemplo en EventosCostaRica.Infrastructure/EventosCostaRica.db,
+      no hace falta instalar SQL Server.
+   2) No subir al repositorio los cambios que se hagan al archivo .db mientras se prueba la aplicacion.
+   3) Para dejar la base como al inicio se puede ejecutar el script
       EventosCostaRica.Infrastructure/Scripts/EventosCostaRica.sql sobre ese archivo (por ejemplo con DB Browser for SQLite).
 
    Usuarios de prueba:

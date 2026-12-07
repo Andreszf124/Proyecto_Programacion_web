@@ -4,6 +4,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using EventosCostaRica.Application.Mapping;
 using EventosCostaRica.Application.Services;
+using EventosCostaRica.Infrastructure.ApiEventos;
 using EventosCostaRica.Infrastructure.Data;
 using EventosCostaRica.Infrastructure.Repository;
 using EventosCostaRica.Middleware;
@@ -33,6 +34,13 @@ builder.Services.AddScoped<IUsuarioServicio, UsuarioServicio>();
 builder.Services.AddScoped<IEventoServicio, EventoServicio>();
 builder.Services.AddScoped<IBoletoServicio, BoletoServicio>();
 builder.Services.AddScoped<IReporteServicio, ReporteServicio>();
+builder.Services.AddScoped<IConsultaEventoServicio, ConsultaEventoServicio>();
+
+builder.Services.AddHttpClient<IConsultaEventosAPI, ConsultaEventosAPI>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["ApiConsulta:BaseUrl"]!);
+    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue("ApiConsulta:Timeout", 2));
+});
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));
 

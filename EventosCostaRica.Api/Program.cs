@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using EventosCostaRica.Application.Mapping;
 using EventosCostaRica.Application.Services;
 using EventosCostaRica.Infrastructure.Data;
@@ -9,6 +10,7 @@ using EventosCostaRica.Infrastructure.Repository;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();
 
 var conexion = new SqliteConnectionStringBuilder(builder.Configuration.GetConnectionString("DefaultConnection"));
 conexion.DataSource = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, conexion.DataSource));
@@ -27,12 +29,20 @@ builder.Services.AddScoped<IReporteServicio, ReporteServicio>();
 builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie();
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "EventosCostaRica.Api";
+        options.Cookie.HttpOnly = true;
+    });
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
 
 app.UseHttpsRedirection();
 

@@ -19,6 +19,7 @@ public class BoletosController : ControllerBase
 
     [HttpGet("evento/{idEvento:int}/ocupados")]
     [AllowAnonymous]
+    [EndpointSummary("Obtiene los asientos ocupados de un evento")]
     public async Task<ActionResult<List<string>>> ObtenerAsientosOcupados(int idEvento, CancellationToken cancellationToken)
     {
         return Ok(await _boletoServicio.ObtenerAsientosOcupadosAsync(idEvento, cancellationToken));
@@ -26,6 +27,7 @@ public class BoletosController : ControllerBase
 
     [HttpPost]
     [Authorize]
+    [EndpointSummary("Compra boletos para el usuario que inició sesión")]
     public async Task<IActionResult> Comprar([FromBody] CompraDto compra, CancellationToken cancellationToken)
     {
         var idUsuarioClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);

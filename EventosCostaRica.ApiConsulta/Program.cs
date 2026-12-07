@@ -1,5 +1,7 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+using EventosCostaRica.ApiConsulta.Endpoints;
 using EventosCostaRica.Application.Mapping;
 using EventosCostaRica.Application.Services;
 using EventosCostaRica.Infrastructure.Data;
@@ -7,7 +9,7 @@ using EventosCostaRica.Infrastructure.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddOpenApi();
 
 var conexion = new SqliteConnectionStringBuilder(builder.Configuration.GetConnectionString("DefaultConnection"));
 conexion.DataSource = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, conexion.DataSource));
@@ -21,10 +23,14 @@ builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
+
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
-
-app.MapControllers();
+app.MapConsultaEventosEndpoints();
 
 app.Run();

@@ -9,16 +9,16 @@ namespace EventosCostaRica.Controllers
     [Authorize]
     public class HomeController : Controller
     {
-        private readonly IEventoServicio _eventoServicio;
+        private readonly IConsultaEventoServicio _consultaEventoServicio;
 
-        public HomeController(IEventoServicio eventoServicio)
+        public HomeController(IConsultaEventoServicio consultaEventoServicio)
         {
-            _eventoServicio = eventoServicio;
+            _consultaEventoServicio = consultaEventoServicio;
         }
 
         public async Task<IActionResult> Index(CancellationToken cancellationToken)
         {
-            var eventos = await _eventoServicio.ObtenerProximosEventosAsync(cancellationToken);
+            var eventos = await _consultaEventoServicio.ObtenerProximosEventosAsync(cancellationToken);
             return View(eventos);
         }
 
