@@ -2,6 +2,8 @@
   <Folder Name="/Pruebas/">
     <Project Path="EventosCostaRica.test/EventosCostaRica.test.csproj" />
   </Folder>
+  <Project Path="EventosCostaRica.Api/EventosCostaRica.Api.csproj" />
+  <Project Path="EventosCostaRica.ApiConsulta/EventosCostaRica.ApiConsulta.csproj" />
   <Project Path="EventosCostaRica.Application/EventosCostaRica.Application.csproj" />
   <Project Path="EventosCostaRica.Domain/EventosCostaRica.Domain.csproj" />
   <Project Path="EventosCostaRica.Infrastructure/EventosCostaRica.Infrastructure.csproj" />

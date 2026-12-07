@@ -1,0 +1,6 @@
+@EventosCostaRica.ApiConsulta_HostAddress = http://localhost:5091
+
+GET {{EventosCostaRica.ApiConsulta_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
