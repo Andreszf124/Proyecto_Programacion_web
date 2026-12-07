@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using EventosCostaRica.Application.Mapping;
 using EventosCostaRica.Application.Services;
 using EventosCostaRica.Infrastructure.ApiEventos;
@@ -35,11 +36,16 @@ builder.Services.AddScoped<IEventoServicio, EventoServicio>();
 builder.Services.AddScoped<IBoletoServicio, BoletoServicio>();
 builder.Services.AddScoped<IReporteServicio, ReporteServicio>();
 builder.Services.AddScoped<IConsultaEventoServicio, ConsultaEventoServicio>();
+builder.Services.AddSingleton<IReloj, RelojSistema>();
+builder.Services.AddTransient<IGeneradorCsv, GeneradorCsv>();
 
-builder.Services.AddHttpClient<IConsultaEventosAPI, ConsultaEventosAPI>(client =>
+builder.Services.Configure<ApiConsultaOpciones>(builder.Configuration.GetSection(ApiConsultaOpciones.Seccion));
+
+builder.Services.AddHttpClient<IConsultaEventosAPI, ConsultaEventosAPI>((servicios, client) =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["ApiConsulta:BaseUrl"]!);
-    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue("ApiConsulta:Timeout", 2));
+    var opciones = servicios.GetRequiredService<IOptions<ApiConsultaOpciones>>().Value;
+    client.BaseAddress = new Uri(opciones.BaseUrl);
+    client.Timeout = TimeSpan.FromSeconds(opciones.Timeout);
 });
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));

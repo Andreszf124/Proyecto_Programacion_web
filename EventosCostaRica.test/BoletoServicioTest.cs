@@ -9,12 +9,16 @@ namespace EventosCostaRica.test
     public class BoletoServicioTest
     {
         private readonly Mock<IBoletoRepository> _boletoRepositoryMock = new();
+        private static readonly DateTime Ahora = new(2027, 3, 1, 12, 0, 0);
+
         private readonly Mock<IEventoRepository> _eventoRepositoryMock = new();
+        private readonly Mock<IReloj> _relojMock = new();
         private readonly BoletoServicio _servicio;
 
         public BoletoServicioTest()
         {
-            _servicio = new BoletoServicio(_boletoRepositoryMock.Object, _eventoRepositoryMock.Object);
+            _relojMock.Setup(r => r.Ahora).Returns(Ahora);
+            _servicio = new BoletoServicio(_boletoRepositoryMock.Object, _eventoRepositoryMock.Object, _relojMock.Object);
         }
 
         private void ConfigurarEvento(Evento evento)
@@ -27,7 +31,7 @@ namespace EventosCostaRica.test
             Id = 1,
             Nombre = "Concierto",
             Lugar = "San José",
-            Fecha = DateTime.Now.AddDays(diasHastaEvento),
+            Fecha = Ahora.AddDays(diasHastaEvento),
             Precio = 10000
         };
 

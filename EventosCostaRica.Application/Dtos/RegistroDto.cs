@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using EventosCostaRica.Application.Validaciones;
 
 namespace EventosCostaRica.Application.Dtos
 {
@@ -15,6 +16,7 @@ namespace EventosCostaRica.Application.Dtos
         public string Correo { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "La contraseña es obligatoria.")]
+        [ContrasenaSegura]
         [DataType(DataType.Password)]
         public string Contrasena { get; set; } = string.Empty;
 

@@ -50,7 +50,7 @@ namespace EventosCostaRica.Controllers
 
         [HttpPost]
         [Authorize(Roles = Rol.Administrador)]
-        public async Task<IActionResult> CrearEvento(EventoDto evento, CancellationToken cancellationToken)
+        public async Task<IActionResult> CrearEvento([Bind("Nombre,Descripcion,Lugar,Fecha,Precio,Banner")] EventoDto evento, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {

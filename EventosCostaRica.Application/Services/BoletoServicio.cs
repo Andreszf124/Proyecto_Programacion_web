@@ -8,11 +8,13 @@ namespace EventosCostaRica.Application.Services
     {
         private readonly IBoletoRepository _boletoRepository;
         private readonly IEventoRepository _eventoRepository;
+        private readonly IReloj _reloj;
 
-        public BoletoServicio(IBoletoRepository boletoRepository, IEventoRepository eventoRepository)
+        public BoletoServicio(IBoletoRepository boletoRepository, IEventoRepository eventoRepository, IReloj reloj)
         {
             _boletoRepository = boletoRepository;
             _eventoRepository = eventoRepository;
+            _reloj = reloj;
         }
 
         public async Task<List<string>> ObtenerAsientosOcupadosAsync(int idEvento, CancellationToken cancellationToken = default)
@@ -54,7 +56,7 @@ namespace EventosCostaRica.Application.Services
                 return Respuesta<List<string>>.Error("El evento seleccionado no existe.", 404);
             }
 
-            if (!evento.ValidarReglaNegocioFechaFutura())
+            if (!evento.ValidarReglaNegocioFechaFutura(_reloj.Ahora))
             {
                 return Respuesta<List<string>>.Error("Este evento ya se realizó, no se pueden comprar boletos.", 400);
             }

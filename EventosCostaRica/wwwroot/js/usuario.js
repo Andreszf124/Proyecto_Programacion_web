@@ -73,6 +73,7 @@
             $.get(`/Usuario/ObtenerUsuarioPorId?id=${encodeURIComponent(id)}`, (usuario) => {
                 if (!usuario) {
                     App.error('El usuario ya no existe.');
+                    Usuario.tabla.ajax.reload();
                     return;
                 }
 

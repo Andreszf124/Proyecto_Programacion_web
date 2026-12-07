@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace EventosCostaRica.Application.Dtos
 {
@@ -30,8 +31,10 @@ namespace EventosCostaRica.Application.Dtos
         [RegularExpression(@"^(https?://|/).+", ErrorMessage = "El banner debe ser una dirección que empiece con http(s):// o con /.")]
         public string Banner { get; set; } = string.Empty;
 
+        [BindNever]
         public int BoletosVendidos { get; set; }
 
+        [BindNever]
         public int Capacidad { get; set; }
 
         public int AsientosDisponibles => Capacidad - BoletosVendidos;

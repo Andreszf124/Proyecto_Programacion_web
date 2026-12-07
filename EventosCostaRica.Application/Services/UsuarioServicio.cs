@@ -1,4 +1,5 @@
 using EventosCostaRica.Application.Dtos;
+using EventosCostaRica.Application.Validaciones;
 using EventosCostaRica.Domain;
 using EventosCostaRica.Infrastructure.Repository;
 
@@ -6,7 +7,7 @@ namespace EventosCostaRica.Application.Services
 {
     public class UsuarioServicio : IUsuarioServicio
     {
-        private const string MensajeContrasenaInsegura = "La contraseña debe tener entre 8 y 50 caracteres, con letras y números.";
+        private const string MensajeContrasenaInsegura = ContrasenaSeguraAttribute.Mensaje;
 
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly IRolRepository _rolRepository;

@@ -1,8 +1,9 @@
 @model EventoDto
+@inject IReloj Reloj
 @{
     ViewData["Title"] = Model.Nombre;
     var fecha = Model.Fecha!.Value;
-    var yaPaso = fecha < DateTime.Now;
+    var yaPaso = fecha < Reloj.Ahora;
 }
 
 <nav aria-label="Ruta de navegación" class="ruta">

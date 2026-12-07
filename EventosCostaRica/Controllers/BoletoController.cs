@@ -18,7 +18,7 @@ namespace EventosCostaRica.Controllers
             _eventoServicio = eventoServicio;
         }
 
-        public async Task<IActionResult> Comprar(int id, CancellationToken cancellationToken)
+        public async Task<IActionResult> Comprar(int id, [FromServices] IReloj reloj, CancellationToken cancellationToken)
         {
             var evento = await _eventoServicio.ObtenerEventoPorIdAsync(id, cancellationToken);
 
@@ -27,7 +27,7 @@ namespace EventosCostaRica.Controllers
                 return NotFound();
             }
 
-            if (evento.Vendido || evento.Fecha < DateTime.Now)
+            if (evento.Vendido || evento.Fecha < reloj.Ahora)
             {
                 return RedirectToAction("Detalle", "Evento", new { id });
             }

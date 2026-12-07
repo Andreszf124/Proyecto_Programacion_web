@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using EventosCostaRica.Application.Dtos;
 using EventosCostaRica.Application.Services;
 
@@ -20,15 +21,21 @@ public static class ConsultaEventosEndpoints
             .Produces<EventoDto>(StatusCodes.Status200OK)
             .Produces<string>(StatusCodes.Status404NotFound);
 
+        grupo.MapPost("/buscar", BuscarEventos)
+            .WithName("BuscarEventos")
+            .WithSummary("Busca próximos eventos por nombre o lugar, rango de fechas y disponibilidad")
+            .Produces<List<EventoDto>>(StatusCodes.Status200OK)
+            .ProducesValidationProblem(StatusCodes.Status400BadRequest);
+
         return endpoints;
     }
 
-    private static async Task<IResult> ObtenerProximosEventos(IEventoServicio servicio, CancellationToken cancellationToken)
+    private static async Task<IResult> ObtenerProximosEventos([FromServices] IEventoServicio servicio, CancellationToken cancellationToken)
     {
         return Results.Ok(await servicio.ObtenerProximosEventosAsync(cancellationToken));
     }
 
-    private static async Task<IResult> ObtenerEvento(int id, IEventoServicio servicio, CancellationToken cancellationToken)
+    private static async Task<IResult> ObtenerEvento(int id, [FromServices] IEventoServicio servicio, CancellationToken cancellationToken)
     {
         var evento = await servicio.ObtenerEventoPorIdAsync(id, cancellationToken);
 
@@ -38,5 +45,18 @@ public static class ConsultaEventosEndpoints
         }
 
         return Results.Ok(evento);
+    }
+
+    private static async Task<IResult> BuscarEventos(FiltroEventosDto filtro, [FromServices] IEventoServicio servicio, CancellationToken cancellationToken)
+    {
+        if (filtro.Desde?.Date > filtro.Hasta?.Date)
+        {
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["Hasta"] = ["La fecha final debe ser igual o posterior a la fecha inicial."]
+            });
+        }
+
+        return Results.Ok(await servicio.BuscarProximosEventosAsync(filtro, cancellationToken));
     }
 }

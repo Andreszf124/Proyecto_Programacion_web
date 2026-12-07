@@ -99,6 +99,7 @@
             $.get(`/Evento/ObtenerEventoPorId?id=${encodeURIComponent(id)}`, (evento) => {
                 if (!evento) {
                     App.error('El evento ya no existe.');
+                    Evento.tabla.ajax.reload();
                     return;
                 }
 

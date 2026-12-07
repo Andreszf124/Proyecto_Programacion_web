@@ -24,9 +24,9 @@ public partial class Evento
 
     public virtual ICollection<Boleto> Boletos { get; set; } = new List<Boleto>();
 
-    public bool ValidarReglaNegocioFechaFutura()
+    public bool ValidarReglaNegocioFechaFutura(DateTime ahora)
     {
-        return Fecha > DateTime.Now;
+        return Fecha > ahora;
     }
 
     public bool ValidarReglaNegocioPrecio()

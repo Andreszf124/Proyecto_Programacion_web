@@ -9,3 +9,15 @@ GET {{host}}/api/consulta/eventos/1
 Accept: application/json
 
 ###
+
+POST {{host}}/api/consulta/eventos/buscar
+Content-Type: application/json
+
+{
+  "texto": "teatro",
+  "desde": "2027-01-01",
+  "hasta": "2027-12-31",
+  "soloDisponibles": true
+}
+
+###

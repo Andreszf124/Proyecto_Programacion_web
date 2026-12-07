@@ -38,7 +38,8 @@ namespace EventosCostaRica.test
         [Fact]
         public async Task ObtenerProximos_ApiNoResponde_RetornaEventosLocales()
         {
-            _apiMock.Setup(a => a.ObtenerProximosAsync(It.IsAny<CancellationToken>())).ThrowsAsync(new HttpRequestException("Sin conexión"));
+            _apiMock.Setup(a => a.ObtenerProximosAsync(It.IsAny<CancellationToken>()))
+                .ThrowsAsync(new ApiConsultaException("Sin conexión", new HttpRequestException()));
             _eventoServicioMock.Setup(s => s.ObtenerProximosEventosAsync(It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new List<EventoDto> { new() { Id = 2, Nombre = "Cata de café" } });
 
@@ -48,15 +49,13 @@ namespace EventosCostaRica.test
         }
 
         [Fact]
-        public async Task ObtenerProximos_ApiTardaDemasiado_RetornaEventosLocales()
+        public async Task ObtenerProximos_UsuarioCancela_NoUsaEventosLocales()
         {
             _apiMock.Setup(a => a.ObtenerProximosAsync(It.IsAny<CancellationToken>())).ThrowsAsync(new TaskCanceledException());
-            _eventoServicioMock.Setup(s => s.ObtenerProximosEventosAsync(It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new List<EventoDto> { new() { Id = 2, Nombre = "Cata de café" } });
 
-            var resultado = await _servicio.ObtenerProximosEventosAsync();
+            await Assert.ThrowsAsync<TaskCanceledException>(() => _servicio.ObtenerProximosEventosAsync());
 
-            Assert.Single(resultado);
+            _eventoServicioMock.Verify(s => s.ObtenerProximosEventosAsync(It.IsAny<CancellationToken>()), Times.Never);
         }
     }
 }

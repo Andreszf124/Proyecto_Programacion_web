@@ -25,7 +25,7 @@ builder.Services.AddScoped<IBoletoRepository, BoletoRepository>();
 builder.Services.AddScoped<IUsuarioServicio, UsuarioServicio>();
 builder.Services.AddScoped<IEventoServicio, EventoServicio>();
 builder.Services.AddScoped<IBoletoServicio, BoletoServicio>();
-builder.Services.AddScoped<IReporteServicio, ReporteServicio>();
+builder.Services.AddSingleton<IReloj, RelojSistema>();
 builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

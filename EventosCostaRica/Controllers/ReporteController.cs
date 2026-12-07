@@ -23,8 +23,11 @@ namespace EventosCostaRica.Controllers
 
         public async Task<IActionResult> ExportarCsv(CancellationToken cancellationToken)
         {
-            var archivo = await _reporteServicio.GenerarCsvVentasAsync(cancellationToken);
-            return File(archivo, "text/csv", $"ventas-eventos-{DateTime.Now:yyyyMMdd}.csv");
+            var csv = await _reporteServicio.GenerarCsvVentasAsync(cancellationToken);
+            Response.Headers.ContentDisposition = $"attachment; filename=\"ventas-eventos-{DateTime.Now:yyyyMMdd}.csv\"";
+
+            // El BOM permite que Excel muestre bien las tildes
+            return Content("﻿" + csv, "text/csv; charset=utf-8");
         }
     }
 }

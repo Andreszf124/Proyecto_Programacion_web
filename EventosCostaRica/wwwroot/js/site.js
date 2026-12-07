@@ -106,11 +106,12 @@
                 success: (respuesta) => {
                     if (respuesta.esCorrecto) {
                         App.exito(respuesta.mensaje);
-                        alCompletar();
                     }
                     else {
                         App.error(respuesta.mensaje);
                     }
+
+                    alCompletar();
                 },
                 error: (xhr) => App.error(App.mensajeDeError(xhr))
             });
@@ -123,3 +124,7 @@
         }
     };
 })();
+
+if (window.DataTable) {
+    DataTable.ext.errMode = () => App.error('No se pudieron cargar los datos de la tabla. Actualice la página e intente de nuevo.');
+}

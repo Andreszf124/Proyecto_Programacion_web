@@ -26,7 +26,7 @@ namespace EventosCostaRica.Application.Services
                 var eventos = await _consultaEventosAPI.ObtenerProximosAsync(cancellationToken);
                 return _mapper.Map<List<EventoDto>>(eventos);
             }
-            catch (Exception ex) when (ex is HttpRequestException || (ex is TaskCanceledException && !cancellationToken.IsCancellationRequested))
+            catch (ApiConsultaException ex)
             {
                 // Si la API de consulta no responde, los eventos se leen directo de la base de datos
                 _logger.LogWarning(ex, "La API de consulta de eventos no respondió, se usan los datos locales.");

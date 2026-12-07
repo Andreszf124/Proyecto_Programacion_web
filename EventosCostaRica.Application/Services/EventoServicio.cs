@@ -8,11 +8,13 @@ namespace EventosCostaRica.Application.Services
     {
         private readonly IEventoRepository _eventoRepository;
         private readonly AutoMapper.IMapper _mapper;
+        private readonly IReloj _reloj;
 
-        public EventoServicio(IEventoRepository eventoRepository, AutoMapper.IMapper mapper)
+        public EventoServicio(IEventoRepository eventoRepository, AutoMapper.IMapper mapper, IReloj reloj)
         {
             _eventoRepository = eventoRepository;
             _mapper = mapper;
+            _reloj = reloj;
         }
 
         public async Task<List<EventoDto>> ObtenerEventosAsync(CancellationToken cancellationToken = default)
@@ -25,6 +27,21 @@ namespace EventosCostaRica.Application.Services
         {
             var eventos = await _eventoRepository.ObtenerProximosAsync(cancellationToken);
             return _mapper.Map<List<EventoDto>>(eventos);
+        }
+
+        public async Task<List<EventoDto>> BuscarProximosEventosAsync(FiltroEventosDto filtro, CancellationToken cancellationToken = default)
+        {
+            var eventos = await ObtenerProximosEventosAsync(cancellationToken);
+            var texto = filtro.Texto?.Trim() ?? string.Empty;
+
+            return eventos
+                .Where(e => texto.Length == 0
+                    || e.Nombre.Contains(texto, StringComparison.OrdinalIgnoreCase)
+                    || e.Lugar.Contains(texto, StringComparison.OrdinalIgnoreCase))
+                .Where(e => filtro.Desde is null || e.Fecha!.Value.Date >= filtro.Desde.Value.Date)
+                .Where(e => filtro.Hasta is null || e.Fecha!.Value.Date <= filtro.Hasta.Value.Date)
+                .Where(e => !filtro.SoloDisponibles || !e.Vendido)
+                .ToList();
         }
 
         public async Task<EventoDto?> ObtenerEventoPorIdAsync(int id, CancellationToken cancellationToken = default)
@@ -105,7 +122,7 @@ namespace EventosCostaRica.Application.Services
             evento.Lugar = evento.Lugar.Trim();
             evento.Banner = evento.Banner.Trim();
 
-            if (!evento.ValidarReglaNegocioFechaFutura())
+            if (!evento.ValidarReglaNegocioFechaFutura(_reloj.Ahora))
             {
                 return "La fecha del evento debe ser posterior a la fecha y hora actual.";
             }

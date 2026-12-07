@@ -1,10 +1,10 @@
 EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
 
 1. Integrantes del grupo
-   - (completar)
-   - (completar)
-   - (completar)
-   - (completar)
+   - Jose Andres Sandoval Diaz
+   - Andres Zuniga Fallas
+   - André Ramirez Andrade
+   - Fabian Alberto Araya Ballestero
 
 2. Repositorio
    https://github.com/Andreszf124/Proyecto_Programacion_web
@@ -15,13 +15,16 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
       - EventosCostaRica.Domain: entidades (Rol, Usuario, Evento, Boleto) y sus reglas de negocio.
       - EventosCostaRica.Infrastructure: ApplicationDbContext (EF Core con Fluent API), repositorio generico
         y repositorios especificos, base de datos SQLite (EventosCostaRica.db) y su script (Scripts/EventosCostaRica.sql),
-        cliente HTTP que consume la API de consulta (ApiEventos/ConsultaEventosAPI).
-      - EventosCostaRica.Application: DTOs, mapeo con AutoMapper y servicios con la logica de la aplicacion.
+        cliente HTTP que consume la API de consulta (ApiEventos/ConsultaEventosAPI), configurado con
+        ApiConsultaOpciones y con su propia excepcion (ApiConsultaException).
+      - EventosCostaRica.Application: DTOs, mapeo con AutoMapper, servicios con la logica de la aplicacion
+        y validacion personalizada (Validaciones/ContrasenaSeguraAttribute).
       - EventosCostaRica: aplicacion web ASP.NET Core MVC (controladores, vistas Razor, middleware, wwwroot).
         La pagina de inicio obtiene los proximos eventos desde EventosCostaRica.ApiConsulta con HttpClient;
         si la API no esta en ejecucion los lee directamente de la base de datos.
       - EventosCostaRica.ApiConsulta: Minimal API de solo lectura (http://localhost:5091), endpoints en
-        Endpoints/ConsultaEventosEndpoints.cs: GET api/consulta/eventos/proximos y GET api/consulta/eventos/{id}.
+        Endpoints/ConsultaEventosEndpoints.cs: GET api/consulta/eventos/proximos, GET api/consulta/eventos/{id}
+        y POST api/consulta/eventos/buscar (filtra por nombre o lugar, fechas y disponibilidad).
         Documentacion OpenAPI en http://localhost:5091/scalar/v1.
       - EventosCostaRica.Api: API REST (http://localhost:5117) con inicio de sesion por cookie.
         GET api/eventos, GET api/eventos/{id}, GET api/boletos/evento/{id}/ocupados (publicos),
@@ -46,8 +49,12 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
       - L (Sustitucion de Liskov): cualquier repositorio especifico puede usarse donde se espera IRepository<T>.
       - I (Segregacion de interfaces): una interfaz por repositorio y por servicio (IEventoRepository, IBoletoServicio, etc.).
       - D (Inversion de dependencias): los servicios y controladores dependen de interfaces inyectadas en Program.cs.
-      - Patrones: Repository generico, Inyeccion de dependencias (Scoped), Result (clase Respuesta<T>),
-        DTO, Mapper (AutoMapper), Middleware para manejo global de excepciones, MVC.
+      - Patrones: Repository generico, Inyeccion de dependencias, Result (clase Respuesta<T>),
+        DTO, Mapper (AutoMapper), Options (IOptions<ApiConsultaOpciones>), Middleware para manejo global
+        de excepciones, MVC.
+      - Ciclos de vida: Scoped para repositorios y servicios (un DbContext por peticion), Singleton para
+        IReloj (una sola instancia sin estado) y Transient para IGeneradorCsv (una instancia nueva cada vez).
+        IReloj permite fijar la hora en las pruebas unitarias.
 
 4. Como ejecutar
    1) En Visual Studio escoger el perfil de inicio "Web y APIs" (junto al boton de ejecutar), que levanta
@@ -71,3 +78,19 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
    - Compra de boletos: mapa de 10 filas x 10 asientos (100 personas), sin pago en linea.
    - Mis boletos: evento, fecha y asientos comprados.
    - Reportes (submenu): ventas por evento y descarga en CSV.
+
+6. Temas del curso y donde se aplican
+   - Validaciones del modelo y validacion personalizada: DTOs de Application y [ContrasenaSegura] en RegistroDto.
+   - Bind y BindNever: [Bind] en EventoController.CrearEvento y [BindNever] en EventoDto.BoletosVendidos y Capacidad.
+   - Vistas: dos layouts, vistas parciales (tambien anidadas y con ViewData), ViewData, ViewBag, @functions y Tag Helpers.
+   - View Injection: @inject IReloj en Views/Evento/Detalle.cshtml.
+   - FromServices: BoletoController.Comprar y los endpoints de la Minimal API.
+   - Transient, Scoped y Singleton: Program.cs de cada proyecto.
+   - Excepciones: middleware global y excepcion personalizada ApiConsultaException.
+   - IConfiguration, configuracion con JSON y configuracion como servicio: appsettings.json, ApiConsultaOpciones.
+   - ContentResult, JsonResult, IActionResult y redirecciones: ReporteController.ExportarCsv y los demas controladores.
+   - Entity Framework Core: DbContext, DbSet, cadena de conexion, Fluent API, relaciones y CRUD.
+   - Minimal API con GET y POST, controladores asincronos, pruebas unitarias y generacion de CSV.
+   - Vista de listas con busqueda y orden: DataTables en administracion de eventos y usuarios.
+   - No se usan migraciones ni procedimientos almacenados: la base se crea con el script SQL y SQLite no
+     tiene procedimientos almacenados.

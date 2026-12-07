@@ -38,9 +38,10 @@ namespace EventosCostaRica.test
         [Fact]
         public void Evento_FechaPasada_NoEsValida()
         {
-            var evento = new Evento { Fecha = DateTime.Now.AddDays(-1) };
+            var ahora = new DateTime(2027, 3, 1, 12, 0, 0);
+            var evento = new Evento { Fecha = ahora.AddDays(-1) };
 
-            Assert.False(evento.ValidarReglaNegocioFechaFutura());
+            Assert.False(evento.ValidarReglaNegocioFechaFutura(ahora));
         }
 
         [Fact]

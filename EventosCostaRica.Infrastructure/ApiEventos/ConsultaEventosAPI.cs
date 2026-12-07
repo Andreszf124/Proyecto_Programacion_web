@@ -13,7 +13,18 @@ public class ConsultaEventosAPI : IConsultaEventosAPI
 
     public async Task<List<EventoConsultaResult>> ObtenerProximosAsync(CancellationToken cancellationToken = default)
     {
-        var eventos = await _httpClient.GetFromJsonAsync<List<EventoConsultaResult>>("api/consulta/eventos/proximos", cancellationToken);
-        return eventos ?? new List<EventoConsultaResult>();
+        try
+        {
+            var eventos = await _httpClient.GetFromJsonAsync<List<EventoConsultaResult>>("api/consulta/eventos/proximos", cancellationToken);
+            return eventos ?? new List<EventoConsultaResult>();
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new ApiConsultaException("No se pudo conectar con la API de consulta de eventos.", ex);
+        }
+        catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            throw new ApiConsultaException("La API de consulta de eventos no respondió a tiempo.", ex);
+        }
     }
 }
