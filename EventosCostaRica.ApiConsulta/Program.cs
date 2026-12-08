@@ -28,6 +28,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "EventosCostaRica.ApiConsulta v1"));
 }
 
 app.UseHttpsRedirection();

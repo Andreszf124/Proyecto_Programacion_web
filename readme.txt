@@ -25,18 +25,19 @@ EVENTOS COSTA RICA - Proyecto Final SC-701 Programacion Avanzada en Web
       - EventosCostaRica.ApiConsulta: Minimal API de solo lectura (http://localhost:5091), endpoints en
         Endpoints/ConsultaEventosEndpoints.cs: GET api/consulta/eventos/proximos, GET api/consulta/eventos/{id}
         y POST api/consulta/eventos/buscar (filtra por nombre o lugar, fechas y disponibilidad).
-        Documentacion OpenAPI en http://localhost:5091/scalar/v1.
+        Documentacion OpenAPI en http://localhost:5091/scalar/v1 y http://localhost:5091/swagger.
       - EventosCostaRica.Api: API REST (http://localhost:5117) con inicio de sesion por cookie.
         GET api/eventos, GET api/eventos/{id}, GET api/boletos/evento/{id}/ocupados (publicos),
         POST api/cuenta/login, POST api/cuenta/logout, POST api/boletos (usuario con sesion),
         POST/PUT/DELETE api/eventos (solo administrador). Ejemplos en EventosCostaRica.Api.http.
-        Documentacion OpenAPI en http://localhost:5117/scalar/v1.
+        Documentacion OpenAPI en http://localhost:5117/scalar/v1 y http://localhost:5117/swagger.
       - EventosCostaRica.test: pruebas unitarias con xUnit y Moq.
 
    b. Paquetes NuGet
       - Microsoft.EntityFrameworkCore 10.0.12
       - Microsoft.EntityFrameworkCore.Sqlite 10.0.12
-      - Microsoft.AspNetCore.OpenApi 10.0.12 y Scalar.AspNetCore 2.19.0 (documentacion de las APIs)
+      - Microsoft.AspNetCore.OpenApi 10.0.12, Scalar.AspNetCore 2.19.0 y Swashbuckle.AspNetCore.SwaggerUI 11.0.1
+        (documentacion de las APIs)
       - Microsoft.EntityFrameworkCore.Design / Tools 10.0.12
       - AutoMapper 16.3.0
       - BCrypt.Net-Next 4.2.0 (cifrado de contrasenas)
